@@ -65,6 +65,11 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
 
 ### Fixed
 
+- Include prefix-cache hit tokens when sizing P/D prefill-to-decode KV
+  transfers on a request's initial prefill step. Because prefix hits already
+  advanced the request's computed offset before batch construction, the transfer
+  counter previously saw a non-zero offset and omitted the cached prefix
+  ([#100](https://github.com/casys-kaist/LLMServingSim/issues/100)).
 - Stop with an error when ASTRA-Sim exits before the simulation finishes,
   showing its exit status or signal and the end of its stdout and stderr.
   The simulator used to spin at 100% CPU with no output after a backend crash,

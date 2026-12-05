@@ -577,9 +577,11 @@ class Scheduler:
             if self.pd_type == "prefill":
                 # The paired decode instance needs this chunk's KV, plus the KV
                 # of any prefix-cache hit -- it was never computed here, but the
-                # decode side still needs it.
+                # decode side still needs it. Admission advances
+                # num_computed_tokens past the hit before building the first
+                # step, so computed_before already equals prefix_cache_hit.
                 pd_kv_send_tokens += num_new
-                if computed_before == 0:
+                if computed_before == req.prefix_cache_hit:
                     pd_kv_send_tokens += req.prefix_cache_hit
 
             # vLLM advances num_computed_tokens at schedule time
