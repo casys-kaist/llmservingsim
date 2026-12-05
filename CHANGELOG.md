@@ -85,6 +85,11 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
   ([#91](https://github.com/casys-kaist/LLMServingSim/issues/91)).
 - State the MIT License in the website footer and contributor welcome page,
   matching the repository's `LICENSE`; both previously said Apache 2.0.
+- Match vLLM V1's KV block reuse order: uncached blocks return to the free-list
+  head, while cached blocks retain LRU eviction at the tail. Both paths use
+  the existing shared allocator and reference counts.
+  Keep RTX4090 validation tables, the homepage card and its static plot in sync
+  with the regenerated benchmark results.
 - Delay an ASTRA-Sim instance's tail-rank completion report until every rank
   has completed the same workload iteration. Rank-local work after the final
   TP collective can no longer let faster boundary ranks retire a batch, free

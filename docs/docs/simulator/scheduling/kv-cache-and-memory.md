@@ -16,6 +16,34 @@ and what triggers prefix-cache evictions.
 > **[Examples → Prefix caching](/docs/examples/memory-tiers/prefix-caching)**
 > for the second-tier pool. This page is the byte-accounting side.
 
+## Block release and reuse
+
+Each memory tier uses the same `BlockPool` and reference counts. A released
+block enters the free queue only when its reference count reaches zero:
+
+- Blocks without a cached prefix hash go to the queue head for immediate reuse.
+- Blocks with a cached hash go to the queue tail, preserving LRU eviction.
+- With prefix caching disabled, all released blocks go to the head.
+
+Each group retains the caller's eviction order. A request releases its tail
+blocks before its prefix blocks. Cached blocks remain indexed until an
+allocation reuses them; releasing a request does not discard its cached hash.
+This follows the ordinary native vLLM block-release path.
+
+Previously, every released block went to the tail. Under memory pressure that
+could evict a useful cached prefix while uncached free blocks remained farther
+back in the queue. Reusing uncached blocks first changes cache hits and Prefill
+work, so this is an allocator behavior correction rather than a result-preserving
+refactor. It does not add a scheduler branch or a cache policy option.
+
+The existing `saturated`, `saturated_no_reserve`, `saturated_cpu_pool`,
+`saturated_block_size_64`, `saturated_wide_batch` and `saturated_pp` clock
+baselines reflect the corrected reuse order. The prefix-caching-off control retains its previous
+clock. The recorded RTX4090/Llama-3.1-8B simulation CSV, log, summary and plots
+are regenerated together; the other four recorded benchmark results remain
+unchanged. See [validating changes](/docs/contributor/validating-changes) for
+reviewing intentional baseline changes.
+
 ## Memory tiers
 
 ```mermaid

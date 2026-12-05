@@ -113,7 +113,7 @@ Mean error vs. real vLLM, per metric, on the four configurations summarized here
 
 | Hardware | Model | Parallelism | TTFT mean | TPOT mean | Latency mean | worst of 15 |
 | --- | --- | --- | --- | --- | --- | --- |
-| RTX 4090 | Llama-3.1-8B | TP=1 dense | +0.5% | +0.4% | +0.5% | +1.2% |
+| RTX 4090 | Llama-3.1-8B | TP=1 dense | +0.4% | +0.3% | +0.4% | +1.1% |
 | RTXPRO6000 | Llama-3.1-8B | TP=1 dense | +0.7% | +0.3% | +0.4% | +0.7% |
 | RTXPRO6000 | Qwen3-32B | TP=2 dense | -0.2% | +0.2% | +0.1% | +0.5% |
 | RTXPRO6000 | Qwen3-30B-A3B-Instruct-2507 | DP=2 x EP=2 MoE | -0.2% | -0.3% | -0.3% | +1.2% |
@@ -155,13 +155,13 @@ Throughput timeline, vLLM (blue) vs. simulator (orange, dashed):
 
 | Metric | vLLM | Sim | Diff |
 | --- | --- | --- | --- |
-| TTFT mean | 65.49 s | 65.81 s | **+0.5%** |
-| TTFT median | 60.13 s | 60.46 s | +0.6% |
-| TTFT P99 | 137.36 s | 138.15 s | +0.6% |
-| TPOT mean | 32.4 ms | 32.6 ms | **+0.4%** |
-| TPOT P99 | 56.0 ms | 56.7 ms | +1.2% |
-| Latency mean | 86.61 s | 87.02 s | **+0.5%** |
-| Latency P99 | 153.63 s | 154.52 s | +0.6% |
+| TTFT mean | 65.49 s | 65.76 s | **+0.4%** |
+| TTFT median | 60.13 s | 60.41 s | +0.5% |
+| TTFT P99 | 137.36 s | 138.03 s | +0.5% |
+| TPOT mean | 32.4 ms | 32.5 ms | **+0.3%** |
+| TPOT P99 | 56.0 ms | 56.6 ms | +1.1% |
+| Latency mean | 86.61 s | 86.96 s | **+0.4%** |
+| Latency P99 | 153.63 s | 154.41 s | +0.5% |
 
 The 24 GB configuration saturates its KV cache. Its memory utilization
 setting matches the recorded KV block count, so memory-pressure behavior

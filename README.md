@@ -57,6 +57,8 @@ See the [profile bundle guide](https://llmservingsim.ai/docs/profiler/output-bun
 for model-specific support and profiling requirements, and
 [validation results](https://llmservingsim.ai/docs/validation)
 for measured accuracy and benchmark configurations.
+KV reuse and prefix-cache eviction are described in the
+[KV cache guide](https://llmservingsim.ai/docs/simulator/scheduling/kv-cache-and-memory#block-release-and-reuse).
 
 ## Publications
 

@@ -399,11 +399,13 @@ is exactly one ledger per tier.
 ### `block_pool.py`
 
 One `BlockPool` per memory tier (NPU / CPU / CXL): a doubly linked free list in eviction
-order, a `block_hash -> block` index, and a refcount per block. Port of vLLM v0.19.0's
+order, a `block_hash -> block` index, and a refcount per block, following vLLM V1's
 `vllm/v1/core/block_pool.py`. `num_free_blocks` is exact, so an allocation either succeeds or
-reports failure in the same call. Eviction is a silent side effect of allocation, and a freed
-block goes to the queue *tail* so it is reused last — which is what lets a just-preempted
-request find its blocks again.
+reports failure in the same call. Eviction is a side effect of allocation.
+Released blocks with cached hashes go to the queue tail for LRU eviction;
+uncached blocks go to the head for immediate reuse. Each group retains the
+caller's eviction order. Disabling prefix caching keeps the same allocator and
+returns every released block to the head.
 
 ### `kv_cache_manager.py`
 

@@ -84,12 +84,9 @@ class FreeKVCacheBlockQueue:
     links live on the blocks themselves, so manipulating the list allocates
     nothing.
 
-    Ordering: blocks start in block-id order. A freed block is appended to the
-    **tail**, so it is reused last. That is what lets a just-preempted
-    request's blocks survive a small reclaim and be found again on resume.
-    Callers free in reverse order (tail block first) so that when the pool does
-    come under pressure the tail is taken first and the head -- the
-    recoverable prefix -- survives longest.
+    Blocks start in block-id order. Uncached blocks are prepended for immediate
+    reuse; cached blocks are appended for LRU eviction. Callers retain their
+    eviction order within each list, freeing a request's tail before its head.
     """
 
     def __init__(self, blocks):
@@ -121,7 +118,7 @@ class FreeKVCacheBlockQueue:
         return blocks[0]
 
     def popleft_n(self, n):
-        """Pop the ``n`` least recently freed blocks."""
+        """Pop the ``n`` blocks with the highest reuse priority."""
         if n == 0:
             return []
         if self.num_free_blocks < n:
@@ -156,6 +153,20 @@ class FreeKVCacheBlockQueue:
 
     def append(self, block):
         self.append_n([block])
+
+    def prepend_n(self, blocks):
+        """Put blocks at the head, retaining their eviction order."""
+        if not blocks:
+            return
+        first = self.fake_head.next_free_block
+        previous = self.fake_head
+        for block in blocks:
+            block.prev_free_block = previous
+            previous.next_free_block = block
+            previous = block
+        previous.next_free_block = first
+        first.prev_free_block = previous
+        self.num_free_blocks += len(blocks)
 
     def append_n(self, blocks):
         """Put blocks back at the tail, so they are reused last."""
@@ -358,15 +369,19 @@ class BlockPool:
         ``ordered_blocks`` must be ordered by eviction priority -- callers pass
         a request's blocks in reverse, so the tail is reused first.
         """
-        blocks = list(ordered_blocks)
-        for block in blocks:
+        uncached, cached = [], []
+        for block in ordered_blocks:
             if block.ref_cnt <= 0:
                 raise RuntimeError(
                     f"[BlockPool] {self.tier}: freeing block {block.block_id} "
                     f"with ref_cnt={block.ref_cnt}"
                 )
             block.ref_cnt -= 1
-        self.free_block_queue.append_n([b for b in blocks if b.ref_cnt == 0])
+            if block.ref_cnt == 0:
+                target = cached if self.enable_caching and block.block_hash is not None else uncached
+                target.append(block)
+        self.free_block_queue.prepend_n(uncached)
+        self.free_block_queue.append_n(cached)
 
     # -------------------- accounting --------------------
 
@@ -430,10 +445,10 @@ def _selftest():
     p.free_blocks(reversed(blocks))
     assert p.is_free(), p
 
-    # a freed block is reused LAST, so a just-preempted request survives a
-    # small reclaim
+    # Indexed blocks remain available for prefix reuse until LRU eviction.
     p = new_pool()
     first = p.get_new_blocks(2)
+    p.cache_full_blocks([11, 22], first, 0, 2)
     p.free_blocks(reversed(first))
     order = [b.block_id for b in p.free_block_queue.get_all_free_blocks()]
     assert order == [2, 3, 4, 5, 6, 7, 1, 0], order
@@ -486,6 +501,7 @@ def _selftest():
     assert p.get_cached_block(1) is None
     p.free_blocks(reversed(blocks))
     assert p.is_free()
+    assert p.get_new_blocks(4) == list(reversed(blocks))
 
     # over-allocation raises rather than silently wrapping
     p = new_pool(n=2)

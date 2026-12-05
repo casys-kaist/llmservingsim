@@ -19,7 +19,7 @@ const DEPLOYMENTS: Deployment[] = [
   {model: 'Llama-3.1-8B', setup: 'TP1 · RTX PRO 6000', worst: '0.7%'},
   {model: 'Qwen3-32B', setup: 'TP2 · RTX PRO 6000', worst: '0.5%'},
   {model: 'Qwen3-30B-A3B', setup: 'DP2 × EP2 MoE · RTX PRO 6000', worst: '1.2%'},
-  {model: 'Llama-3.1-8B', setup: 'TP1 · RTX 4090', worst: '1.2%'},
+  {model: 'Llama-3.1-8B', setup: 'TP1 · RTX 4090', worst: '1.1%'},
 ];
 
 export default function ValidationHighlights(): ReactNode {

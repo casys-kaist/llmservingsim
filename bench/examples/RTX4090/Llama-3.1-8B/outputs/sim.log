@@ -10,8 +10,8 @@
                               Input configuration                               
 
   • Cluster config             : bench/examples/RTX4090/Llama-3.1-8B/config.json
-  • Run ID                     : run_1792387486749305_881
-  • ASTRA-Sim inputs root      : /workspace/astra-sim/inputs/runs/run_1792387486749305_881
+  • Run ID                     : run_1796056385493590_1854252
+  • ASTRA-Sim inputs root      : astra-sim/inputs/runs/run_1796056385493590_1854252
   • Dataset                    : workloads/sharegpt-llama-3.1-8b-300-sps10.jsonl
   • Max num seqs               : 256
   • Max batched tokens         : 2048
@@ -94,20 +94,20 @@
 [20.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1138.0 tokens/s
          ├─Running Instance[0]: 27 reqs, Waiting: 184 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 0.00 %, (0 / 40216)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[21.0s] Avg prompt throughput: 1768.0 tokens/s, Avg generation throughput: 890.0 tokens/s
+[21.0s] Avg prompt throughput: 1752.0 tokens/s, Avg generation throughput: 890.0 tokens/s
          ├─Running Instance[0]: 27 reqs, Waiting: 191 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 0.00 %, (0 / 40216)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
 [22.0s] Avg prompt throughput: 790.0 tokens/s, Avg generation throughput: 998.0 tokens/s
          ├─Running Instance[0]: 26 reqs, Waiting: 200 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 0.00 %, (0 / 40216)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
 [23.0s] Avg prompt throughput: 2935.0 tokens/s, Avg generation throughput: 774.0 tokens/s
-         ├─Running Instance[0]: 26 reqs, Waiting: 204 reqs, Total # 1 NPUs, Each NPU Memory Usage 20490.51 MB (83.376 % Used), Prefix Cache Hit ratio 0.00 %, (0 / 40216)
+         ├─Running Instance[0]: 26 reqs, Waiting: 204 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 0.00 %, (0 / 40216)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[24.0s] Avg prompt throughput: 3975.0 tokens/s, Avg generation throughput: 675.0 tokens/s
+[24.0s] Avg prompt throughput: 3959.0 tokens/s, Avg generation throughput: 702.0 tokens/s
          ├─Running Instance[0]: 27 reqs, Waiting: 206 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 0.00 %, (0 / 40684)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[25.0s] Avg prompt throughput: 7105.0 tokens/s, Avg generation throughput: 577.0 tokens/s
-         ├─Running Instance[0]: 34 reqs, Waiting: 204 reqs, Total # 1 NPUs, Each NPU Memory Usage 20490.51 MB (83.376 % Used), Prefix Cache Hit ratio 0.89 %, (448 / 50118)
+[25.0s] Avg prompt throughput: 7105.0 tokens/s, Avg generation throughput: 550.0 tokens/s
+         ├─Running Instance[0]: 34 reqs, Waiting: 204 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 0.89 %, (448 / 50118)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
 [26.0s] Avg prompt throughput: 5478.0 tokens/s, Avg generation throughput: 564.0 tokens/s
          ├─Running Instance[0]: 35 reqs, Waiting: 209 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 0.84 %, (448 / 53077)
@@ -118,25 +118,25 @@
 [28.0s] Avg prompt throughput: 4762.0 tokens/s, Avg generation throughput: 1062.0 tokens/s
          ├─Running Instance[0]: 44 reqs, Waiting: 209 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.62 %, (1072 / 66119)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[29.0s] Avg prompt throughput: 600.0 tokens/s, Avg generation throughput: 1578.0 tokens/s
+[29.0s] Avg prompt throughput: 584.0 tokens/s, Avg generation throughput: 1578.0 tokens/s
          ├─Running Instance[0]: 42 reqs, Waiting: 226 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.62 %, (1072 / 66119)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
 [30.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1604.0 tokens/s
          ├─Running Instance[0]: 40 reqs, Waiting: 232 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.62 %, (1072 / 66119)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[31.0s] Avg prompt throughput: 1408.0 tokens/s, Avg generation throughput: 1432.0 tokens/s
+[31.0s] Avg prompt throughput: 1392.0 tokens/s, Avg generation throughput: 1432.0 tokens/s
          ├─Running Instance[0]: 39 reqs, Waiting: 231 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.62 %, (1072 / 66119)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
 [32.0s] Avg prompt throughput: 1061.0 tokens/s, Avg generation throughput: 1311.0 tokens/s
          ├─Running Instance[0]: 38 reqs, Waiting: 231 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.62 %, (1072 / 66119)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[33.0s] Avg prompt throughput: 2484.0 tokens/s, Avg generation throughput: 1189.0 tokens/s
+[33.0s] Avg prompt throughput: 2452.0 tokens/s, Avg generation throughput: 1189.0 tokens/s
          ├─Running Instance[0]: 39 reqs, Waiting: 228 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.62 %, (1072 / 66119)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
 [34.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1456.0 tokens/s
          ├─Running Instance[0]: 36 reqs, Waiting: 231 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.62 %, (1072 / 66119)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[35.0s] Avg prompt throughput: 698.0 tokens/s, Avg generation throughput: 1321.0 tokens/s
+[35.0s] Avg prompt throughput: 682.0 tokens/s, Avg generation throughput: 1321.0 tokens/s
          ├─Running Instance[0]: 35 reqs, Waiting: 231 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.62 %, (1072 / 66119)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
 [36.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1381.0 tokens/s
@@ -145,40 +145,40 @@
 [37.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1313.0 tokens/s
          ├─Running Instance[0]: 33 reqs, Waiting: 233 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.62 %, (1072 / 66119)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[38.0s] Avg prompt throughput: 999.0 tokens/s, Avg generation throughput: 1289.0 tokens/s
+[38.0s] Avg prompt throughput: 983.0 tokens/s, Avg generation throughput: 1289.0 tokens/s
          ├─Running Instance[0]: 32 reqs, Waiting: 233 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.62 %, (1072 / 66119)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
 [39.0s] Avg prompt throughput: 709.0 tokens/s, Avg generation throughput: 1087.0 tokens/s
          ├─Running Instance[0]: 31 reqs, Waiting: 233 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.62 %, (1072 / 66119)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[40.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1195.0 tokens/s
+[40.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1225.0 tokens/s
          ├─Running Instance[0]: 30 reqs, Waiting: 234 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.62 %, (1072 / 66119)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
 [41.0s] Avg prompt throughput: 1944.0 tokens/s, Avg generation throughput: 989.0 tokens/s
          ├─Running Instance[0]: 30 reqs, Waiting: 232 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.62 %, (1072 / 66119)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[42.0s] Avg prompt throughput: 3668.0 tokens/s, Avg generation throughput: 802.0 tokens/s
+[42.0s] Avg prompt throughput: 3652.0 tokens/s, Avg generation throughput: 802.0 tokens/s
          ├─Running Instance[0]: 30 reqs, Waiting: 229 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.62 %, (1072 / 66119)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[43.0s] Avg prompt throughput: 3324.0 tokens/s, Avg generation throughput: 886.0 tokens/s
+[43.0s] Avg prompt throughput: 3324.0 tokens/s, Avg generation throughput: 887.0 tokens/s
          ├─Running Instance[0]: 31 reqs, Waiting: 225 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.55 %, (1072 / 69078)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[44.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1221.0 tokens/s
+[44.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1220.0 tokens/s
          ├─Running Instance[0]: 30 reqs, Waiting: 226 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.55 %, (1072 / 69078)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[45.0s] Avg prompt throughput: 889.0 tokens/s, Avg generation throughput: 1103.0 tokens/s
+[45.0s] Avg prompt throughput: 873.0 tokens/s, Avg generation throughput: 1102.0 tokens/s
          ├─Running Instance[0]: 29 reqs, Waiting: 226 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.55 %, (1072 / 69078)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[46.0s] Avg prompt throughput: 1972.0 tokens/s, Avg generation throughput: 995.0 tokens/s
+[46.0s] Avg prompt throughput: 1972.0 tokens/s, Avg generation throughput: 966.0 tokens/s
          ├─Running Instance[0]: 30 reqs, Waiting: 224 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.54 %, (1072 / 69514)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[47.0s] Avg prompt throughput: 2712.0 tokens/s, Avg generation throughput: 942.0 tokens/s
+[47.0s] Avg prompt throughput: 2712.0 tokens/s, Avg generation throughput: 974.0 tokens/s
          ├─Running Instance[0]: 32 reqs, Waiting: 219 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.50 %, (1072 / 71300)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[48.0s] Avg prompt throughput: 4069.0 tokens/s, Avg generation throughput: 848.0 tokens/s
+[48.0s] Avg prompt throughput: 4053.0 tokens/s, Avg generation throughput: 851.0 tokens/s
          ├─Running Instance[0]: 35 reqs, Waiting: 213 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.42 %, (1072 / 75284)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[49.0s] Avg prompt throughput: 6653.0 tokens/s, Avg generation throughput: 809.0 tokens/s
+[49.0s] Avg prompt throughput: 6653.0 tokens/s, Avg generation throughput: 774.0 tokens/s
          ├─Running Instance[0]: 37 reqs, Waiting: 206 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.07 %, (1696 / 81937)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
 [50.0s] Avg prompt throughput: 5431.0 tokens/s, Avg generation throughput: 846.0 tokens/s
@@ -187,404 +187,401 @@
 [51.0s] Avg prompt throughput: 8725.0 tokens/s, Avg generation throughput: 259.0 tokens/s
          ├─Running Instance[0]: 48 reqs, Waiting: 187 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.77 %, (1696 / 95865)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[52.0s] Avg prompt throughput: 3369.0 tokens/s, Avg generation throughput: 1332.0 tokens/s
+[52.0s] Avg prompt throughput: 3337.0 tokens/s, Avg generation throughput: 1332.0 tokens/s
          ├─Running Instance[0]: 50 reqs, Waiting: 183 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.73 %, (1696 / 98090)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[53.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1655.0 tokens/s
+[53.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1702.0 tokens/s
          ├─Running Instance[0]: 47 reqs, Waiting: 186 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.73 %, (1696 / 98090)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[54.0s] Avg prompt throughput: 845.0 tokens/s, Avg generation throughput: 1698.0 tokens/s
+[54.0s] Avg prompt throughput: 845.0 tokens/s, Avg generation throughput: 1696.0 tokens/s
          ├─Running Instance[0]: 45 reqs, Waiting: 187 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.73 %, (1696 / 98090)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[55.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1722.0 tokens/s
+[55.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1720.0 tokens/s
          ├─Running Instance[0]: 43 reqs, Waiting: 189 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.73 %, (1696 / 98090)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[56.0s] Avg prompt throughput: 1703.0 tokens/s, Avg generation throughput: 1410.0 tokens/s
+[56.0s] Avg prompt throughput: 1687.0 tokens/s, Avg generation throughput: 1410.0 tokens/s
          ├─Running Instance[0]: 43 reqs, Waiting: 188 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.73 %, (1696 / 98090)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[57.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1609.0 tokens/s
+[57.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1606.0 tokens/s
          ├─Running Instance[0]: 40 reqs, Waiting: 191 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.73 %, (1696 / 98090)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[58.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1513.0 tokens/s
+[58.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1549.0 tokens/s
          ├─Running Instance[0]: 38 reqs, Waiting: 193 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.73 %, (1696 / 98090)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[59.0s] Avg prompt throughput: 1560.0 tokens/s, Avg generation throughput: 1380.0 tokens/s
+[59.0s] Avg prompt throughput: 1560.0 tokens/s, Avg generation throughput: 1304.0 tokens/s
          ├─Running Instance[0]: 39 reqs, Waiting: 189 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.73 %, (1696 / 98090)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[60.0s] Avg prompt throughput: 2026.0 tokens/s, Avg generation throughput: 1129.0 tokens/s
+[60.0s] Avg prompt throughput: 2026.0 tokens/s, Avg generation throughput: 1166.0 tokens/s
          ├─Running Instance[0]: 37 reqs, Waiting: 191 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.73 %, (1696 / 98090)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[61.0s] Avg prompt throughput: 182.0 tokens/s, Avg generation throughput: 1397.0 tokens/s
+[61.0s] Avg prompt throughput: 166.0 tokens/s, Avg generation throughput: 1395.0 tokens/s
          ├─Running Instance[0]: 35 reqs, Waiting: 192 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.73 %, (1696 / 98090)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[62.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1342.0 tokens/s
+[62.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1375.0 tokens/s
          ├─Running Instance[0]: 34 reqs, Waiting: 193 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.73 %, (1696 / 98090)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[63.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1326.0 tokens/s
-         ├─Running Instance[0]: 33 reqs, Waiting: 194 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.73 %, (1696 / 98090)
+[63.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1291.0 tokens/s
+         ├─Running Instance[0]: 32 reqs, Waiting: 195 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.73 %, (1696 / 98090)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[64.0s] Avg prompt throughput: 260.0 tokens/s, Avg generation throughput: 1242.0 tokens/s
+[64.0s] Avg prompt throughput: 244.0 tokens/s, Avg generation throughput: 1240.0 tokens/s
          ├─Running Instance[0]: 31 reqs, Waiting: 195 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.73 %, (1696 / 98090)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
 [65.0s] Avg prompt throughput: 2747.0 tokens/s, Avg generation throughput: 930.0 tokens/s
          ├─Running Instance[0]: 31 reqs, Waiting: 192 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.73 %, (1696 / 98090)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[66.0s] Avg prompt throughput: 4607.0 tokens/s, Avg generation throughput: 826.0 tokens/s
+[66.0s] Avg prompt throughput: 4591.0 tokens/s, Avg generation throughput: 795.0 tokens/s
          ├─Running Instance[0]: 33 reqs, Waiting: 186 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.73 %, (1696 / 98090)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[67.0s] Avg prompt throughput: 3357.0 tokens/s, Avg generation throughput: 874.0 tokens/s
+[67.0s] Avg prompt throughput: 3341.0 tokens/s, Avg generation throughput: 910.0 tokens/s
          ├─Running Instance[0]: 36 reqs, Waiting: 181 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.70 %, (1696 / 100038)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[68.0s] Avg prompt throughput: 4865.0 tokens/s, Avg generation throughput: 875.0 tokens/s
-         ├─Running Instance[0]: 40 reqs, Waiting: 172 reqs, Total # 1 NPUs, Each NPU Memory Usage 20490.51 MB (83.376 % Used), Prefix Cache Hit ratio 1.62 %, (1696 / 104567)
+[68.0s] Avg prompt throughput: 4833.0 tokens/s, Avg generation throughput: 839.0 tokens/s
+         ├─Running Instance[0]: 40 reqs, Waiting: 172 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.62 %, (1696 / 104567)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[69.0s] Avg prompt throughput: 2985.0 tokens/s, Avg generation throughput: 1076.0 tokens/s
+[69.0s] Avg prompt throughput: 2985.0 tokens/s, Avg generation throughput: 1154.0 tokens/s
          ├─Running Instance[0]: 39 reqs, Waiting: 171 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.58 %, (1696 / 107552)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[70.0s] Avg prompt throughput: 849.0 tokens/s, Avg generation throughput: 1435.0 tokens/s
+[70.0s] Avg prompt throughput: 833.0 tokens/s, Avg generation throughput: 1433.0 tokens/s
          ├─Running Instance[0]: 38 reqs, Waiting: 171 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.58 %, (1696 / 107552)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[71.0s] Avg prompt throughput: 4120.0 tokens/s, Avg generation throughput: 999.0 tokens/s
+[71.0s] Avg prompt throughput: 4104.0 tokens/s, Avg generation throughput: 1005.0 tokens/s
          ├─Running Instance[0]: 41 reqs, Waiting: 165 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.52 %, (1696 / 111244)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[72.0s] Avg prompt throughput: 4625.0 tokens/s, Avg generation throughput: 1099.0 tokens/s
+[72.0s] Avg prompt throughput: 4577.0 tokens/s, Avg generation throughput: 1103.0 tokens/s
          ├─Running Instance[0]: 43 reqs, Waiting: 160 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.34 %, (2688 / 114916)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[73.0s] Avg prompt throughput: 3024.0 tokens/s, Avg generation throughput: 1215.0 tokens/s
+[73.0s] Avg prompt throughput: 3008.0 tokens/s, Avg generation throughput: 1215.0 tokens/s
          ├─Running Instance[0]: 43 reqs, Waiting: 158 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.29 %, (2688 / 117542)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[74.0s] Avg prompt throughput: 5452.0 tokens/s, Avg generation throughput: 1047.0 tokens/s
+[74.0s] Avg prompt throughput: 5436.0 tokens/s, Avg generation throughput: 961.0 tokens/s
          ├─Running Instance[0]: 46 reqs, Waiting: 151 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.20 %, (2688 / 122263)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[75.0s] Avg prompt throughput: 3424.0 tokens/s, Avg generation throughput: 1071.0 tokens/s
+[75.0s] Avg prompt throughput: 3392.0 tokens/s, Avg generation throughput: 1169.0 tokens/s
          ├─Running Instance[0]: 49 reqs, Waiting: 145 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.15 %, (2688 / 125265)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[76.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1851.0 tokens/s
-         ├─Running Instance[0]: 46 reqs, Waiting: 148 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.15 %, (2688 / 125265)
+[76.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1844.0 tokens/s
+         ├─Running Instance[0]: 45 reqs, Waiting: 149 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.15 %, (2688 / 125265)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[77.0s] Avg prompt throughput: 630.0 tokens/s, Avg generation throughput: 1601.0 tokens/s
+[77.0s] Avg prompt throughput: 614.0 tokens/s, Avg generation throughput: 1639.0 tokens/s
          ├─Running Instance[0]: 43 reqs, Waiting: 150 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.15 %, (2688 / 125265)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[78.0s] Avg prompt throughput: 2410.0 tokens/s, Avg generation throughput: 1317.0 tokens/s
+[78.0s] Avg prompt throughput: 2394.0 tokens/s, Avg generation throughput: 1274.0 tokens/s
          ├─Running Instance[0]: 43 reqs, Waiting: 148 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.15 %, (2688 / 125265)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
 [79.0s] Avg prompt throughput: 1789.0 tokens/s, Avg generation throughput: 1410.0 tokens/s
          ├─Running Instance[0]: 43 reqs, Waiting: 146 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.15 %, (2688 / 125265)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[80.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1625.0 tokens/s
+[80.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1619.0 tokens/s
          ├─Running Instance[0]: 40 reqs, Waiting: 149 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.15 %, (2688 / 125265)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[81.0s] Avg prompt throughput: 864.0 tokens/s, Avg generation throughput: 1414.0 tokens/s
-         ├─Running Instance[0]: 39 reqs, Waiting: 149 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.15 %, (2688 / 125265)
+[81.0s] Avg prompt throughput: 848.0 tokens/s, Avg generation throughput: 1450.0 tokens/s
+         ├─Running Instance[0]: 38 reqs, Waiting: 150 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.15 %, (2688 / 125265)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[82.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1501.0 tokens/s
+[82.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1459.0 tokens/s
          ├─Running Instance[0]: 37 reqs, Waiting: 151 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.15 %, (2688 / 125265)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[83.0s] Avg prompt throughput: 1177.0 tokens/s, Avg generation throughput: 1275.0 tokens/s
+[83.0s] Avg prompt throughput: 1161.0 tokens/s, Avg generation throughput: 1273.0 tokens/s
          ├─Running Instance[0]: 36 reqs, Waiting: 151 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.15 %, (2688 / 125265)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[84.0s] Avg prompt throughput: 2942.0 tokens/s, Avg generation throughput: 1065.0 tokens/s
+[84.0s] Avg prompt throughput: 2926.0 tokens/s, Avg generation throughput: 1067.0 tokens/s
          ├─Running Instance[0]: 37 reqs, Waiting: 147 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.15 %, (2688 / 125265)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[85.0s] Avg prompt throughput: 1268.0 tokens/s, Avg generation throughput: 1290.0 tokens/s
+[85.0s] Avg prompt throughput: 1252.0 tokens/s, Avg generation throughput: 1288.0 tokens/s
          ├─Running Instance[0]: 36 reqs, Waiting: 146 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.15 %, (2688 / 125265)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[86.0s] Avg prompt throughput: 3695.0 tokens/s, Avg generation throughput: 996.0 tokens/s
-         ├─Running Instance[0]: 35 reqs, Waiting: 142 reqs, Total # 1 NPUs, Each NPU Memory Usage 20490.51 MB (83.376 % Used), Prefix Cache Hit ratio 2.09 %, (2688 / 128831)
+[86.0s] Avg prompt throughput: 3679.0 tokens/s, Avg generation throughput: 924.0 tokens/s
+         ├─Running Instance[0]: 35 reqs, Waiting: 142 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.09 %, (2688 / 128831)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[87.0s] Avg prompt throughput: 2754.0 tokens/s, Avg generation throughput: 970.0 tokens/s
+[87.0s] Avg prompt throughput: 2738.0 tokens/s, Avg generation throughput: 1072.0 tokens/s
          ├─Running Instance[0]: 34 reqs, Waiting: 140 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.05 %, (2688 / 130912)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[88.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1338.0 tokens/s
+[88.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1302.0 tokens/s
          ├─Running Instance[0]: 33 reqs, Waiting: 141 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.05 %, (2688 / 130912)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[89.0s] Avg prompt throughput: 3931.0 tokens/s, Avg generation throughput: 862.0 tokens/s
+[89.0s] Avg prompt throughput: 3915.0 tokens/s, Avg generation throughput: 864.0 tokens/s
          ├─Running Instance[0]: 34 reqs, Waiting: 136 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.00 %, (2688 / 134088)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[90.0s] Avg prompt throughput: 4676.0 tokens/s, Avg generation throughput: 809.0 tokens/s
+[90.0s] Avg prompt throughput: 4676.0 tokens/s, Avg generation throughput: 813.0 tokens/s
          ├─Running Instance[0]: 36 reqs, Waiting: 130 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.94 %, (2688 / 138764)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[91.0s] Avg prompt throughput: 987.0 tokens/s, Avg generation throughput: 1305.0 tokens/s
+[91.0s] Avg prompt throughput: 971.0 tokens/s, Avg generation throughput: 1341.0 tokens/s
          ├─Running Instance[0]: 36 reqs, Waiting: 128 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.93 %, (2688 / 139246)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[92.0s] Avg prompt throughput: 5592.0 tokens/s, Avg generation throughput: 939.0 tokens/s
+[92.0s] Avg prompt throughput: 5592.0 tokens/s, Avg generation throughput: 831.0 tokens/s
          ├─Running Instance[0]: 37 reqs, Waiting: 123 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.15 %, (3136 / 145534)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[93.0s] Avg prompt throughput: 4443.0 tokens/s, Avg generation throughput: 727.0 tokens/s
+[93.0s] Avg prompt throughput: 5360.0 tokens/s, Avg generation throughput: 764.0 tokens/s
          ├─Running Instance[0]: 37 reqs, Waiting: 120 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.09 %, (3136 / 150198)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[94.0s] Avg prompt throughput: 2659.0 tokens/s, Avg generation throughput: 1054.0 tokens/s
-         ├─Running Instance[0]: 36 reqs, Waiting: 119 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.07 %, (3136 / 151801)
-         └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[95.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1403.0 tokens/s
+[94.0s] Avg prompt throughput: 1726.0 tokens/s, Avg generation throughput: 1125.0 tokens/s
          ├─Running Instance[0]: 35 reqs, Waiting: 120 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.07 %, (3136 / 151801)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[96.0s] Avg prompt throughput: 2068.0 tokens/s, Avg generation throughput: 1096.0 tokens/s
+[95.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1400.0 tokens/s
+         ├─Running Instance[0]: 35 reqs, Waiting: 120 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.07 %, (3136 / 151801)
+         └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
+[96.0s] Avg prompt throughput: 2052.0 tokens/s, Avg generation throughput: 1090.0 tokens/s
          ├─Running Instance[0]: 33 reqs, Waiting: 120 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.07 %, (3136 / 151801)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[97.0s] Avg prompt throughput: 1800.0 tokens/s, Avg generation throughput: 1115.0 tokens/s
+[97.0s] Avg prompt throughput: 1800.0 tokens/s, Avg generation throughput: 1118.0 tokens/s
          ├─Running Instance[0]: 34 reqs, Waiting: 118 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.05 %, (3136 / 153093)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[98.0s] Avg prompt throughput: 3711.0 tokens/s, Avg generation throughput: 1014.0 tokens/s
-         ├─Running Instance[0]: 35 reqs, Waiting: 115 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.41 %, (3744 / 155550)
+[98.0s] Avg prompt throughput: 3695.0 tokens/s, Avg generation throughput: 981.0 tokens/s
+         ├─Running Instance[0]: 34 reqs, Waiting: 116 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.41 %, (3744 / 155550)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[99.0s] Avg prompt throughput: 67.0 tokens/s, Avg generation throughput: 1293.0 tokens/s
+[99.0s] Avg prompt throughput: 51.0 tokens/s, Avg generation throughput: 1326.0 tokens/s
          ├─Running Instance[0]: 34 reqs, Waiting: 115 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.41 %, (3744 / 155550)
          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[100.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1328.0 tokens/s
+[100.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1322.0 tokens/s
           ├─Running Instance[0]: 32 reqs, Waiting: 117 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.41 %, (3744 / 155550)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[101.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1271.0 tokens/s
+[101.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1237.0 tokens/s
           ├─Running Instance[0]: 31 reqs, Waiting: 118 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.41 %, (3744 / 155550)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[102.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1219.0 tokens/s
-          ├─Running Instance[0]: 30 reqs, Waiting: 118 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.41 %, (3744 / 155550)
+[102.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1217.0 tokens/s
+          ├─Running Instance[0]: 30 reqs, Waiting: 117 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.41 %, (3744 / 155550)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
 [103.0s] Avg prompt throughput: 3050.0 tokens/s, Avg generation throughput: 882.0 tokens/s
           ├─Running Instance[0]: 30 reqs, Waiting: 116 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.41 %, (3744 / 155550)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[104.0s] Avg prompt throughput: 856.0 tokens/s, Avg generation throughput: 1098.0 tokens/s
+[104.0s] Avg prompt throughput: 824.0 tokens/s, Avg generation throughput: 1096.0 tokens/s
           ├─Running Instance[0]: 29 reqs, Waiting: 115 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.41 %, (3744 / 155550)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[105.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1124.0 tokens/s
-          ├─Running Instance[0]: 27 reqs, Waiting: 115 reqs, Total # 1 NPUs, Each NPU Memory Usage 20490.51 MB (83.376 % Used), Prefix Cache Hit ratio 2.41 %, (3744 / 155550)
+[105.0s] Avg prompt throughput: 2022.0 tokens/s, Avg generation throughput: 1119.0 tokens/s
+          ├─Running Instance[0]: 29 reqs, Waiting: 111 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.34 %, (3744 / 160243)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[106.0s] Avg prompt throughput: 6866.0 tokens/s, Avg generation throughput: 456.0 tokens/s
+[106.0s] Avg prompt throughput: 4844.0 tokens/s, Avg generation throughput: 459.0 tokens/s
           ├─Running Instance[0]: 28 reqs, Waiting: 110 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.31 %, (3744 / 162416)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[107.0s] Avg prompt throughput: 1254.0 tokens/s, Avg generation throughput: 1058.0 tokens/s
+[107.0s] Avg prompt throughput: 1222.0 tokens/s, Avg generation throughput: 1002.0 tokens/s
           ├─Running Instance[0]: 28 reqs, Waiting: 108 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.30 %, (3744 / 163049)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
 [108.0s] Avg prompt throughput: 1076.0 tokens/s, Avg generation throughput: 1013.0 tokens/s
           ├─Running Instance[0]: 28 reqs, Waiting: 107 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.29 %, (3744 / 163542)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[109.0s] Avg prompt throughput: 6177.0 tokens/s, Avg generation throughput: 438.0 tokens/s
-          ├─Running Instance[0]: 32 reqs, Waiting: 100 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.21 %, (3744 / 169719)
+[109.0s] Avg prompt throughput: 6177.0 tokens/s, Avg generation throughput: 501.0 tokens/s
+          ├─Running Instance[0]: 31 reqs, Waiting: 101 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.21 %, (3744 / 169719)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[110.0s] Avg prompt throughput: 711.0 tokens/s, Avg generation throughput: 1148.0 tokens/s
-          ├─Running Instance[0]: 31 reqs, Waiting: 100 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.21 %, (3744 / 169719)
+[110.0s] Avg prompt throughput: 711.0 tokens/s, Avg generation throughput: 1178.0 tokens/s
+          ├─Running Instance[0]: 30 reqs, Waiting: 101 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.21 %, (3744 / 169719)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[111.0s] Avg prompt throughput: 2858.0 tokens/s, Avg generation throughput: 935.0 tokens/s
+[111.0s] Avg prompt throughput: 2826.0 tokens/s, Avg generation throughput: 941.0 tokens/s
           ├─Running Instance[0]: 33 reqs, Waiting: 96 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.18 %, (3744 / 172065)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[112.0s] Avg prompt throughput: 1021.0 tokens/s, Avg generation throughput: 1170.0 tokens/s
+[112.0s] Avg prompt throughput: 1021.0 tokens/s, Avg generation throughput: 1167.0 tokens/s
           ├─Running Instance[0]: 32 reqs, Waiting: 96 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.17 %, (3744 / 172898)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
 [113.0s] Avg prompt throughput: 2177.0 tokens/s, Avg generation throughput: 1040.0 tokens/s
           ├─Running Instance[0]: 32 reqs, Waiting: 94 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.15 %, (3744 / 174533)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[114.0s] Avg prompt throughput: 4852.0 tokens/s, Avg generation throughput: 949.0 tokens/s
+[114.0s] Avg prompt throughput: 4836.0 tokens/s, Avg generation throughput: 853.0 tokens/s
           ├─Running Instance[0]: 33 reqs, Waiting: 89 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.42 %, (4336 / 179115)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[115.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1127.0 tokens/s
+[115.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1223.0 tokens/s
           ├─Running Instance[0]: 32 reqs, Waiting: 90 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.42 %, (4336 / 179115)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[116.0s] Avg prompt throughput: 5855.0 tokens/s, Avg generation throughput: 746.0 tokens/s
+[116.0s] Avg prompt throughput: 5839.0 tokens/s, Avg generation throughput: 650.0 tokens/s
           ├─Running Instance[0]: 36 reqs, Waiting: 83 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.35 %, (4336 / 184613)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[117.0s] Avg prompt throughput: 1250.0 tokens/s, Avg generation throughput: 1091.0 tokens/s
+[117.0s] Avg prompt throughput: 1234.0 tokens/s, Avg generation throughput: 1196.0 tokens/s
           ├─Running Instance[0]: 35 reqs, Waiting: 83 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.35 %, (4336 / 184613)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[118.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1377.0 tokens/s
+[118.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1371.0 tokens/s
           ├─Running Instance[0]: 33 reqs, Waiting: 85 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.35 %, (4336 / 184613)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[119.0s] Avg prompt throughput: 909.0 tokens/s, Avg generation throughput: 1216.0 tokens/s
+[119.0s] Avg prompt throughput: 893.0 tokens/s, Avg generation throughput: 1216.0 tokens/s
           ├─Running Instance[0]: 33 reqs, Waiting: 84 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.35 %, (4336 / 184613)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[120.0s] Avg prompt throughput: 532.0 tokens/s, Avg generation throughput: 1253.0 tokens/s
+[120.0s] Avg prompt throughput: 516.0 tokens/s, Avg generation throughput: 1253.0 tokens/s
           ├─Running Instance[0]: 33 reqs, Waiting: 83 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.35 %, (4336 / 184613)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[121.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1315.0 tokens/s
+[121.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1312.0 tokens/s
           ├─Running Instance[0]: 32 reqs, Waiting: 84 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.35 %, (4336 / 184613)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[122.0s] Avg prompt throughput: 1239.0 tokens/s, Avg generation throughput: 1098.0 tokens/s
-          ├─Running Instance[0]: 32 reqs, Waiting: 83 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.35 %, (4336 / 184613)
+[122.0s] Avg prompt throughput: 1239.0 tokens/s, Avg generation throughput: 1096.0 tokens/s
+          ├─Running Instance[0]: 31 reqs, Waiting: 84 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.35 %, (4336 / 184613)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[123.0s] Avg prompt throughput: 748.0 tokens/s, Avg generation throughput: 1173.0 tokens/s
+[123.0s] Avg prompt throughput: 732.0 tokens/s, Avg generation throughput: 1172.0 tokens/s
           ├─Running Instance[0]: 31 reqs, Waiting: 83 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.35 %, (4336 / 184613)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[124.0s] Avg prompt throughput: 71.0 tokens/s, Avg generation throughput: 1178.0 tokens/s
-          ├─Running Instance[0]: 30 reqs, Waiting: 83 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.35 %, (4336 / 184613)
+[124.0s] Avg prompt throughput: 2002.0 tokens/s, Avg generation throughput: 1175.0 tokens/s
+          ├─Running Instance[0]: 30 reqs, Waiting: 82 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.32 %, (4336 / 186560)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[125.0s] Avg prompt throughput: 5474.0 tokens/s, Avg generation throughput: 645.0 tokens/s
-          ├─Running Instance[0]: 33 reqs, Waiting: 77 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.28 %, (4336 / 190087)
+[125.0s] Avg prompt throughput: 5543.0 tokens/s, Avg generation throughput: 654.0 tokens/s
+          ├─Running Instance[0]: 34 reqs, Waiting: 75 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.25 %, (4336 / 192366)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[126.0s] Avg prompt throughput: 3082.0 tokens/s, Avg generation throughput: 1023.0 tokens/s
-          ├─Running Instance[0]: 33 reqs, Waiting: 75 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.25 %, (4336 / 192366)
+[126.0s] Avg prompt throughput: 1066.0 tokens/s, Avg generation throughput: 957.0 tokens/s
+          ├─Running Instance[0]: 33 reqs, Waiting: 74 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.24 %, (4336 / 193496)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[127.0s] Avg prompt throughput: 2482.0 tokens/s, Avg generation throughput: 968.0 tokens/s
+[127.0s] Avg prompt throughput: 2466.0 tokens/s, Avg generation throughput: 968.0 tokens/s
           ├─Running Instance[0]: 33 reqs, Waiting: 73 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.23 %, (4336 / 194016)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[128.0s] Avg prompt throughput: 2838.0 tokens/s, Avg generation throughput: 990.0 tokens/s
+[128.0s] Avg prompt throughput: 2822.0 tokens/s, Avg generation throughput: 1056.0 tokens/s
           ├─Running Instance[0]: 33 reqs, Waiting: 71 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.46 %, (4848 / 196735)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[129.0s] Avg prompt throughput: 2772.0 tokens/s, Avg generation throughput: 954.0 tokens/s
+[129.0s] Avg prompt throughput: 2756.0 tokens/s, Avg generation throughput: 957.0 tokens/s
           ├─Running Instance[0]: 34 reqs, Waiting: 68 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.44 %, (4848 / 198742)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[130.0s] Avg prompt throughput: 2935.0 tokens/s, Avg generation throughput: 1009.0 tokens/s
+[130.0s] Avg prompt throughput: 2903.0 tokens/s, Avg generation throughput: 1006.0 tokens/s
           ├─Running Instance[0]: 33 reqs, Waiting: 65 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.41 %, (4848 / 201182)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[131.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1269.0 tokens/s
-          ├─Running Instance[0]: 32 reqs, Waiting: 66 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.41 %, (4848 / 201182)
+[131.0s] Avg prompt throughput: 651.0 tokens/s, Avg generation throughput: 1298.0 tokens/s
+          ├─Running Instance[0]: 32 reqs, Waiting: 65 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.41 %, (4848 / 201182)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[132.0s] Avg prompt throughput: 4765.0 tokens/s, Avg generation throughput: 742.0 tokens/s
+[132.0s] Avg prompt throughput: 4098.0 tokens/s, Avg generation throughput: 713.0 tokens/s
           ├─Running Instance[0]: 33 reqs, Waiting: 62 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.36 %, (4848 / 205163)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[133.0s] Avg prompt throughput: 5261.0 tokens/s, Avg generation throughput: 716.0 tokens/s
+[133.0s] Avg prompt throughput: 5261.0 tokens/s, Avg generation throughput: 722.0 tokens/s
           ├─Running Instance[0]: 35 reqs, Waiting: 56 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.30 %, (4848 / 210424)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[134.0s] Avg prompt throughput: 2733.0 tokens/s, Avg generation throughput: 1066.0 tokens/s
+[134.0s] Avg prompt throughput: 2717.0 tokens/s, Avg generation throughput: 1069.0 tokens/s
           ├─Running Instance[0]: 36 reqs, Waiting: 53 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.28 %, (4848 / 212998)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[135.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1432.0 tokens/s
+[135.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1429.0 tokens/s
           ├─Running Instance[0]: 35 reqs, Waiting: 54 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.28 %, (4848 / 212998)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[136.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1342.0 tokens/s
-          ├─Running Instance[0]: 34 reqs, Waiting: 55 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.28 %, (4848 / 212998)
+[136.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1337.0 tokens/s
+          ├─Running Instance[0]: 33 reqs, Waiting: 56 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.28 %, (4848 / 212998)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[137.0s] Avg prompt throughput: 1775.0 tokens/s, Avg generation throughput: 1097.0 tokens/s
-          ├─Running Instance[0]: 33 reqs, Waiting: 53 reqs, Total # 1 NPUs, Each NPU Memory Usage 20490.51 MB (83.376 % Used), Prefix Cache Hit ratio 2.28 %, (4848 / 212998)
-          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[138.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1320.0 tokens/s
+[137.0s] Avg prompt throughput: 1759.0 tokens/s, Avg generation throughput: 1129.0 tokens/s
           ├─Running Instance[0]: 33 reqs, Waiting: 53 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.28 %, (4848 / 212998)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[139.0s] Avg prompt throughput: 3998.0 tokens/s, Avg generation throughput: 780.0 tokens/s
+[138.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1318.0 tokens/s
+          ├─Running Instance[0]: 32 reqs, Waiting: 53 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.28 %, (4848 / 212998)
+          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
+[139.0s] Avg prompt throughput: 3998.0 tokens/s, Avg generation throughput: 770.0 tokens/s
           ├─Running Instance[0]: 30 reqs, Waiting: 53 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.23 %, (4848 / 216996)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[140.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1230.0 tokens/s
+[140.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1200.0 tokens/s
           ├─Running Instance[0]: 30 reqs, Waiting: 53 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.23 %, (4848 / 216996)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[141.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1188.0 tokens/s
-          ├─Running Instance[0]: 29 reqs, Waiting: 53 reqs, Total # 1 NPUs, Each NPU Memory Usage 20490.51 MB (83.376 % Used), Prefix Cache Hit ratio 2.23 %, (4848 / 216996)
+[141.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1214.0 tokens/s
+          ├─Running Instance[0]: 29 reqs, Waiting: 53 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.23 %, (4848 / 216996)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[142.0s] Avg prompt throughput: 3063.0 tokens/s, Avg generation throughput: 795.0 tokens/s
+[142.0s] Avg prompt throughput: 3015.0 tokens/s, Avg generation throughput: 819.0 tokens/s
           ├─Running Instance[0]: 28 reqs, Waiting: 52 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.23 %, (4848 / 216996)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[143.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1118.0 tokens/s
-          ├─Running Instance[0]: 27 reqs, Waiting: 53 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.23 %, (4848 / 216996)
+[143.0s] Avg prompt throughput: 1653.0 tokens/s, Avg generation throughput: 1033.0 tokens/s
+          ├─Running Instance[0]: 27 reqs, Waiting: 52 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.23 %, (4848 / 217806)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[144.0s] Avg prompt throughput: 2224.0 tokens/s, Avg generation throughput: 865.0 tokens/s
-          ├─Running Instance[0]: 27 reqs, Waiting: 51 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.23 %, (4848 / 217806)
+[144.0s] Avg prompt throughput: 2013.0 tokens/s, Avg generation throughput: 865.0 tokens/s
+          ├─Running Instance[0]: 28 reqs, Waiting: 49 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.21 %, (4848 / 219264)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[145.0s] Avg prompt throughput: 3798.0 tokens/s, Avg generation throughput: 784.0 tokens/s
-          ├─Running Instance[0]: 31 reqs, Waiting: 45 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.19 %, (4848 / 221604)
+[145.0s] Avg prompt throughput: 2729.0 tokens/s, Avg generation throughput: 852.0 tokens/s
+          ├─Running Instance[0]: 31 reqs, Waiting: 44 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.19 %, (4848 / 221604)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[146.0s] Avg prompt throughput: 3876.0 tokens/s, Avg generation throughput: 933.0 tokens/s
-          ├─Running Instance[0]: 33 reqs, Waiting: 39 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.15 %, (4848 / 225075)
+[146.0s] Avg prompt throughput: 3471.0 tokens/s, Avg generation throughput: 843.0 tokens/s
+          ├─Running Instance[0]: 32 reqs, Waiting: 40 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.15 %, (4848 / 225075)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[147.0s] Avg prompt throughput: 2640.0 tokens/s, Avg generation throughput: 1028.0 tokens/s
+[147.0s] Avg prompt throughput: 2608.0 tokens/s, Avg generation throughput: 995.0 tokens/s
           ├─Running Instance[0]: 34 reqs, Waiting: 36 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.14 %, (4848 / 226780)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[148.0s] Avg prompt throughput: 455.0 tokens/s, Avg generation throughput: 1116.0 tokens/s
+[148.0s] Avg prompt throughput: 548.0 tokens/s, Avg generation throughput: 1248.0 tokens/s
           ├─Running Instance[0]: 33 reqs, Waiting: 35 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.13 %, (4848 / 227088)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[149.0s] Avg prompt throughput: 4677.0 tokens/s, Avg generation throughput: 799.0 tokens/s
-          ├─Running Instance[0]: 38 reqs, Waiting: 28 reqs, Total # 1 NPUs, Each NPU Memory Usage 20490.51 MB (83.376 % Used), Prefix Cache Hit ratio 2.09 %, (4848 / 231863)
+[149.0s] Avg prompt throughput: 5770.0 tokens/s, Avg generation throughput: 783.0 tokens/s
+          ├─Running Instance[0]: 40 reqs, Waiting: 25 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.08 %, (4848 / 232640)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[150.0s] Avg prompt throughput: 5514.0 tokens/s, Avg generation throughput: 851.0 tokens/s
+[150.0s] Avg prompt throughput: 4296.0 tokens/s, Avg generation throughput: 861.0 tokens/s
           ├─Running Instance[0]: 42 reqs, Waiting: 20 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.05 %, (4848 / 236936)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[151.0s] Avg prompt throughput: 417.0 tokens/s, Avg generation throughput: 1540.0 tokens/s
-          ├─Running Instance[0]: 41 reqs, Waiting: 20 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.05 %, (4848 / 236936)
+[151.0s] Avg prompt throughput: 2035.0 tokens/s, Avg generation throughput: 1578.0 tokens/s
+          ├─Running Instance[0]: 41 reqs, Waiting: 19 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.03 %, (4848 / 238570)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[152.0s] Avg prompt throughput: 5048.0 tokens/s, Avg generation throughput: 886.0 tokens/s
+[152.0s] Avg prompt throughput: 3414.0 tokens/s, Avg generation throughput: 894.0 tokens/s
           ├─Running Instance[0]: 43 reqs, Waiting: 15 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 2.00 %, (4848 / 241984)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[153.0s] Avg prompt throughput: 2790.0 tokens/s, Avg generation throughput: 1224.0 tokens/s
+[153.0s] Avg prompt throughput: 2774.0 tokens/s, Avg generation throughput: 1220.0 tokens/s
           ├─Running Instance[0]: 42 reqs, Waiting: 13 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.98 %, (4848 / 244518)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[154.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1636.0 tokens/s
+[154.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1628.0 tokens/s
           ├─Running Instance[0]: 40 reqs, Waiting: 15 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.98 %, (4848 / 244518)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[155.0s] Avg prompt throughput: 2086.0 tokens/s, Avg generation throughput: 1285.0 tokens/s
+[155.0s] Avg prompt throughput: 2070.0 tokens/s, Avg generation throughput: 1285.0 tokens/s
           ├─Running Instance[0]: 40 reqs, Waiting: 14 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.98 %, (4848 / 244518)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[156.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1540.0 tokens/s
+[156.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1575.0 tokens/s
           ├─Running Instance[0]: 39 reqs, Waiting: 15 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.98 %, (4848 / 244518)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[157.0s] Avg prompt throughput: 1363.0 tokens/s, Avg generation throughput: 1345.0 tokens/s
+[157.0s] Avg prompt throughput: 1347.0 tokens/s, Avg generation throughput: 1340.0 tokens/s
           ├─Running Instance[0]: 38 reqs, Waiting: 15 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.98 %, (4848 / 244518)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[158.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1504.0 tokens/s
-          ├─Running Instance[0]: 37 reqs, Waiting: 16 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.98 %, (4848 / 244518)
+[158.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1459.0 tokens/s
+          ├─Running Instance[0]: 36 reqs, Waiting: 17 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.98 %, (4848 / 244518)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[159.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1432.0 tokens/s
+[159.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1427.0 tokens/s
           ├─Running Instance[0]: 35 reqs, Waiting: 18 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.98 %, (4848 / 244518)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[160.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1347.0 tokens/s
+[160.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1377.0 tokens/s
           ├─Running Instance[0]: 34 reqs, Waiting: 19 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.98 %, (4848 / 244518)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[161.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1350.0 tokens/s
-          ├─Running Instance[0]: 33 reqs, Waiting: 19 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.98 %, (4848 / 244518)
+[161.0s] Avg prompt throughput: 1692.0 tokens/s, Avg generation throughput: 1279.0 tokens/s
+          ├─Running Instance[0]: 33 reqs, Waiting: 18 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.98 %, (4848 / 244518)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[162.0s] Avg prompt throughput: 2764.0 tokens/s, Avg generation throughput: 968.0 tokens/s
+[162.0s] Avg prompt throughput: 1072.0 tokens/s, Avg generation throughput: 997.0 tokens/s
           ├─Running Instance[0]: 32 reqs, Waiting: 18 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.98 %, (4848 / 244518)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[163.0s] Avg prompt throughput: 2601.0 tokens/s, Avg generation throughput: 992.0 tokens/s
-          ├─Running Instance[0]: 32 reqs, Waiting: 15 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.98 %, (4848 / 244518)
+[163.0s] Avg prompt throughput: 2585.0 tokens/s, Avg generation throughput: 991.0 tokens/s
+          ├─Running Instance[0]: 31 reqs, Waiting: 15 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.98 %, (4848 / 244518)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[164.0s] Avg prompt throughput: 1588.0 tokens/s, Avg generation throughput: 1055.0 tokens/s
+[164.0s] Avg prompt throughput: 1588.0 tokens/s, Avg generation throughput: 1048.0 tokens/s
           ├─Running Instance[0]: 30 reqs, Waiting: 15 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.98 %, (4848 / 244518)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[165.0s] Avg prompt throughput: 5284.0 tokens/s, Avg generation throughput: 714.0 tokens/s
+[165.0s] Avg prompt throughput: 5252.0 tokens/s, Avg generation throughput: 624.0 tokens/s
           ├─Running Instance[0]: 30 reqs, Waiting: 9 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.95 %, (4848 / 248312)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[166.0s] Avg prompt throughput: 2020.0 tokens/s, Avg generation throughput: 939.0 tokens/s
+[166.0s] Avg prompt throughput: 4038.0 tokens/s, Avg generation throughput: 940.0 tokens/s
           ├─Running Instance[0]: 32 reqs, Waiting: 5 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.92 %, (4848 / 252454)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[167.0s] Avg prompt throughput: 5358.0 tokens/s, Avg generation throughput: 830.0 tokens/s
+[167.0s] Avg prompt throughput: 3340.0 tokens/s, Avg generation throughput: 799.0 tokens/s
           ├─Running Instance[0]: 32 reqs, Waiting: 2 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.89 %, (4848 / 255921)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[168.0s] Avg prompt throughput: 2036.0 tokens/s, Avg generation throughput: 800.0 tokens/s
-          ├─Running Instance[0]: 31 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20490.51 MB (83.376 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
+[168.0s] Avg prompt throughput: 2020.0 tokens/s, Avg generation throughput: 955.0 tokens/s
+          ├─Running Instance[0]: 31 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[169.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1188.0 tokens/s
-          ├─Running Instance[0]: 27 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20484.51 MB (83.352 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
+[169.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1168.0 tokens/s
+          ├─Running Instance[0]: 27 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[170.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1103.0 tokens/s
-          ├─Running Instance[0]: 25 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20482.51 MB (83.344 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
+[170.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1090.0 tokens/s
+          ├─Running Instance[0]: 23 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[171.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 970.0 tokens/s
-          ├─Running Instance[0]: 21 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20474.51 MB (83.311 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
+[171.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 953.0 tokens/s
+          ├─Running Instance[0]: 21 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[172.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 899.0 tokens/s
-          ├─Running Instance[0]: 19 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20472.51 MB (83.303 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
+[172.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 908.0 tokens/s
+          ├─Running Instance[0]: 19 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[173.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 855.0 tokens/s
-          ├─Running Instance[0]: 19 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20472.51 MB (83.303 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
+[173.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 835.0 tokens/s
+          ├─Running Instance[0]: 18 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[174.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 785.0 tokens/s
-          ├─Running Instance[0]: 17 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20470.51 MB (83.295 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
+[174.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 793.0 tokens/s
+          ├─Running Instance[0]: 17 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[175.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 777.0 tokens/s
-          ├─Running Instance[0]: 16 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20468.51 MB (83.287 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
+[175.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 755.0 tokens/s
+          ├─Running Instance[0]: 16 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[176.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 752.0 tokens/s
-          ├─Running Instance[0]: 16 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20470.51 MB (83.295 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
+[176.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 768.0 tokens/s
+          ├─Running Instance[0]: 16 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[177.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 768.0 tokens/s
-          ├─Running Instance[0]: 16 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20470.51 MB (83.295 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
+[177.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 752.0 tokens/s
+          ├─Running Instance[0]: 16 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[178.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 721.0 tokens/s
-          ├─Running Instance[0]: 15 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20468.51 MB (83.287 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
+[178.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 731.0 tokens/s
+          ├─Running Instance[0]: 15 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[179.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 719.0 tokens/s
-          ├─Running Instance[0]: 14 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20468.51 MB (83.287 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
+[179.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 699.0 tokens/s
+          ├─Running Instance[0]: 14 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[180.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 663.0 tokens/s
-          ├─Running Instance[0]: 12 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20464.51 MB (83.270 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
+[180.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 661.0 tokens/s
+          ├─Running Instance[0]: 10 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[181.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 498.0 tokens/s
-          ├─Running Instance[0]: 8 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20458.51 MB (83.246 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
+[181.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 478.0 tokens/s
+          ├─Running Instance[0]: 8 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
 [182.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 416.0 tokens/s
-          ├─Running Instance[0]: 8 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20458.51 MB (83.246 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
+          ├─Running Instance[0]: 6 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20488.51 MB (83.368 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[183.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 261.0 tokens/s
-          ├─Running Instance[0]: 4 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20450.51 MB (83.213 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
-          └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
-[184.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 134.0 tokens/s
-          ├─Running Instance[0]: 0 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20442.51 MB (83.181 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
+[183.0s] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 241.0 tokens/s
+          ├─Running Instance[0]: 4 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 20492.51 MB (83.384 % Used), Prefix Cache Hit ratio 1.88 %, (4848 / 257239)
           └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used 
 ────────────────────────────────────────────────────────────────────────────────
 ▶ Exiting simulation...
@@ -594,20 +591,20 @@ All Request Has Been Exited
 ────────────────────────────────────────────────────────────────────────────────
 ▶ Simulation results...
 
-Total simulation time: 0h 0m 16.175s
+Total simulation time: 0h 0m 18.545s
 ────────────────────────────── Throughput Results ──────────────────────────────
 Total requests:                                                     300
-Total clocks (ns):                                                  184012894575
-Total latency (s):                                                  184.013
+Total clocks (ns):                                                  183896121108
+Total latency (s):                                                  183.896
 Total input tokens:                                                 257239
 Preemptions:                                                        198
-Recomputed prompt tokens (preemption):                               113620
+Recomputed prompt tokens (preemption):                               112292
 Total generated tokens:                                             195753
 Request throughput (req/s):                                         1.63
-Average prompt throughput (tok/s):                                  2007.07
-Average generation throughput (tok/s):                              1063.80
-Total token throughput (tok/s):                                     3070.87
-Throughput per 1 sec ([prompt_throughput], [gen_throughput]): [(8780.0, 38.0), (7727.0, 185.0), (10156.0, 90.0), (10102.0, 154.0), (3451.0, 1006.0), (0.0, 1556.0), (0.0, 1514.0), (0.0, 1430.0), (0.0, 1408.0), (0.0, 1334.0), (0.0, 1260.0), (0.0, 1215.0), (0.0, 1156.0), (0.0, 1124.0), (0.0, 1036.0), (0.0, 987.0), (4052.0, 690.0), (3249.0, 710.0), (2388.0, 859.0), (0.0, 1138.0), (1768.0, 890.0), (790.0, 998.0), (2935.0, 774.0), (3975.0, 675.0), (7105.0, 577.0), (5478.0, 564.0), (8580.0, 336.0), (4762.0, 1062.0), (600.0, 1578.0), (0.0, 1604.0), (1408.0, 1432.0), (1061.0, 1311.0), (2484.0, 1189.0), (0.0, 1456.0), (698.0, 1321.0), (0.0, 1381.0), (0.0, 1313.0), (999.0, 1289.0), (709.0, 1087.0), (0.0, 1195.0), (1944.0, 989.0), (3668.0, 802.0), (3324.0, 886.0), (0.0, 1221.0), (889.0, 1103.0), (1972.0, 995.0), (2712.0, 942.0), (4069.0, 848.0), (6653.0, 809.0), (5431.0, 846.0), (8725.0, 259.0), (3369.0, 1332.0), (0.0, 1655.0), (845.0, 1698.0), (0.0, 1722.0), (1703.0, 1410.0), (0.0, 1609.0), (0.0, 1513.0), (1560.0, 1380.0), (2026.0, 1129.0), (182.0, 1397.0), (0.0, 1342.0), (0.0, 1326.0), (260.0, 1242.0), (2747.0, 930.0), (4607.0, 826.0), (3357.0, 874.0), (4865.0, 875.0), (2985.0, 1076.0), (849.0, 1435.0), (4120.0, 999.0), (4625.0, 1099.0), (3024.0, 1215.0), (5452.0, 1047.0), (3424.0, 1071.0), (0.0, 1851.0), (630.0, 1601.0), (2410.0, 1317.0), (1789.0, 1410.0), (0.0, 1625.0), (864.0, 1414.0), (0.0, 1501.0), (1177.0, 1275.0), (2942.0, 1065.0), (1268.0, 1290.0), (3695.0, 996.0), (2754.0, 970.0), (0.0, 1338.0), (3931.0, 862.0), (4676.0, 809.0), (987.0, 1305.0), (5592.0, 939.0), (4443.0, 727.0), (2659.0, 1054.0), (0.0, 1403.0), (2068.0, 1096.0), (1800.0, 1115.0), (3711.0, 1014.0), (67.0, 1293.0), (0.0, 1328.0), (0.0, 1271.0), (0.0, 1219.0), (3050.0, 882.0), (856.0, 1098.0), (0.0, 1124.0), (6866.0, 456.0), (1254.0, 1058.0), (1076.0, 1013.0), (6177.0, 438.0), (711.0, 1148.0), (2858.0, 935.0), (1021.0, 1170.0), (2177.0, 1040.0), (4852.0, 949.0), (0.0, 1127.0), (5855.0, 746.0), (1250.0, 1091.0), (0.0, 1377.0), (909.0, 1216.0), (532.0, 1253.0), (0.0, 1315.0), (1239.0, 1098.0), (748.0, 1173.0), (71.0, 1178.0), (5474.0, 645.0), (3082.0, 1023.0), (2482.0, 968.0), (2838.0, 990.0), (2772.0, 954.0), (2935.0, 1009.0), (0.0, 1269.0), (4765.0, 742.0), (5261.0, 716.0), (2733.0, 1066.0), (0.0, 1432.0), (0.0, 1342.0), (1775.0, 1097.0), (0.0, 1320.0), (3998.0, 780.0), (0.0, 1230.0), (0.0, 1188.0), (3063.0, 795.0), (0.0, 1118.0), (2224.0, 865.0), (3798.0, 784.0), (3876.0, 933.0), (2640.0, 1028.0), (455.0, 1116.0), (4677.0, 799.0), (5514.0, 851.0), (417.0, 1540.0), (5048.0, 886.0), (2790.0, 1224.0), (0.0, 1636.0), (2086.0, 1285.0), (0.0, 1540.0), (1363.0, 1345.0), (0.0, 1504.0), (0.0, 1432.0), (0.0, 1347.0), (0.0, 1350.0), (2764.0, 968.0), (2601.0, 992.0), (1588.0, 1055.0), (5284.0, 714.0), (2020.0, 939.0), (5358.0, 830.0), (2036.0, 800.0), (0.0, 1188.0), (0.0, 1103.0), (0.0, 970.0), (0.0, 899.0), (0.0, 855.0), (0.0, 785.0), (0.0, 777.0), (0.0, 752.0), (0.0, 768.0), (0.0, 721.0), (0.0, 719.0), (0.0, 663.0), (0.0, 498.0), (0.0, 416.0), (0.0, 261.0), (0.0, 134.0)]
+Average prompt throughput (tok/s):                                  2001.29
+Average generation throughput (tok/s):                              1064.48
+Total token throughput (tok/s):                                     3065.77
+Throughput per 1 sec ([prompt_throughput], [gen_throughput]): [(8780.0, 38.0), (7727.0, 185.0), (10156.0, 90.0), (10102.0, 154.0), (3451.0, 1006.0), (0.0, 1556.0), (0.0, 1514.0), (0.0, 1430.0), (0.0, 1408.0), (0.0, 1334.0), (0.0, 1260.0), (0.0, 1215.0), (0.0, 1156.0), (0.0, 1124.0), (0.0, 1036.0), (0.0, 987.0), (4052.0, 690.0), (3249.0, 710.0), (2388.0, 859.0), (0.0, 1138.0), (1752.0, 890.0), (790.0, 998.0), (2935.0, 774.0), (3959.0, 702.0), (7105.0, 550.0), (5478.0, 564.0), (8580.0, 336.0), (4762.0, 1062.0), (584.0, 1578.0), (0.0, 1604.0), (1392.0, 1432.0), (1061.0, 1311.0), (2452.0, 1189.0), (0.0, 1456.0), (682.0, 1321.0), (0.0, 1381.0), (0.0, 1313.0), (983.0, 1289.0), (709.0, 1087.0), (0.0, 1225.0), (1944.0, 989.0), (3652.0, 802.0), (3324.0, 887.0), (0.0, 1220.0), (873.0, 1102.0), (1972.0, 966.0), (2712.0, 974.0), (4053.0, 851.0), (6653.0, 774.0), (5431.0, 846.0), (8725.0, 259.0), (3337.0, 1332.0), (0.0, 1702.0), (845.0, 1696.0), (0.0, 1720.0), (1687.0, 1410.0), (0.0, 1606.0), (0.0, 1549.0), (1560.0, 1304.0), (2026.0, 1166.0), (166.0, 1395.0), (0.0, 1375.0), (0.0, 1291.0), (244.0, 1240.0), (2747.0, 930.0), (4591.0, 795.0), (3341.0, 910.0), (4833.0, 839.0), (2985.0, 1154.0), (833.0, 1433.0), (4104.0, 1005.0), (4577.0, 1103.0), (3008.0, 1215.0), (5436.0, 961.0), (3392.0, 1169.0), (0.0, 1844.0), (614.0, 1639.0), (2394.0, 1274.0), (1789.0, 1410.0), (0.0, 1619.0), (848.0, 1450.0), (0.0, 1459.0), (1161.0, 1273.0), (2926.0, 1067.0), (1252.0, 1288.0), (3679.0, 924.0), (2738.0, 1072.0), (0.0, 1302.0), (3915.0, 864.0), (4676.0, 813.0), (971.0, 1341.0), (5592.0, 831.0), (5360.0, 764.0), (1726.0, 1125.0), (0.0, 1400.0), (2052.0, 1090.0), (1800.0, 1118.0), (3695.0, 981.0), (51.0, 1326.0), (0.0, 1322.0), (0.0, 1237.0), (0.0, 1217.0), (3050.0, 882.0), (824.0, 1096.0), (2022.0, 1119.0), (4844.0, 459.0), (1222.0, 1002.0), (1076.0, 1013.0), (6177.0, 501.0), (711.0, 1178.0), (2826.0, 941.0), (1021.0, 1167.0), (2177.0, 1040.0), (4836.0, 853.0), (0.0, 1223.0), (5839.0, 650.0), (1234.0, 1196.0), (0.0, 1371.0), (893.0, 1216.0), (516.0, 1253.0), (0.0, 1312.0), (1239.0, 1096.0), (732.0, 1172.0), (2002.0, 1175.0), (5543.0, 654.0), (1066.0, 957.0), (2466.0, 968.0), (2822.0, 1056.0), (2756.0, 957.0), (2903.0, 1006.0), (651.0, 1298.0), (4098.0, 713.0), (5261.0, 722.0), (2717.0, 1069.0), (0.0, 1429.0), (0.0, 1337.0), (1759.0, 1129.0), (0.0, 1318.0), (3998.0, 770.0), (0.0, 1200.0), (0.0, 1214.0), (3015.0, 819.0), (1653.0, 1033.0), (2013.0, 865.0), (2729.0, 852.0), (3471.0, 843.0), (2608.0, 995.0), (548.0, 1248.0), (5770.0, 783.0), (4296.0, 861.0), (2035.0, 1578.0), (3414.0, 894.0), (2774.0, 1220.0), (0.0, 1628.0), (2070.0, 1285.0), (0.0, 1575.0), (1347.0, 1340.0), (0.0, 1459.0), (0.0, 1427.0), (0.0, 1377.0), (1692.0, 1279.0), (1072.0, 997.0), (2585.0, 991.0), (1588.0, 1048.0), (5252.0, 624.0), (4038.0, 940.0), (3340.0, 799.0), (2020.0, 955.0), (0.0, 1168.0), (0.0, 1090.0), (0.0, 953.0), (0.0, 908.0), (0.0, 835.0), (0.0, 793.0), (0.0, 755.0), (0.0, 768.0), (0.0, 752.0), (0.0, 731.0), (0.0, 699.0), (0.0, 661.0), (0.0, 478.0), (0.0, 416.0), (0.0, 241.0)]
 ────────────────────────────────────────────────────────────────────────────────
 ──────────────────────────── Prefix Caching Results ────────────────────────────
 Total requested prompt tokens:                                      257239
@@ -617,15 +614,15 @@ Total prefix hit ratio (%):                                         1.88
 ────────────────────────────────────────────────────────────────────────────────
 ───────────────────────────────── Instance [0] ─────────────────────────────────
 ───────────────────────────── Time to First Token ──────────────────────────────
-Mean TTFT (ms):                                                     65813.21
-Median TTFT (ms):                                                   60459.13
-P99 TTFT (ms):                                                      138145.44
+Mean TTFT (ms):                                                     65764.04
+Median TTFT (ms):                                                   60407.89
+P99 TTFT (ms):                                                      138032.76
 ─────────────────── Time per Output Token (excl. 1st token) ────────────────────
-Mean TPOT (ms):                                                     32.57
-Median TPOT (ms):                                                   30.96
-P99 TPOT (ms):                                                      56.67
+Mean TPOT (ms):                                                     32.55
+Median TPOT (ms):                                                   30.95
+P99 TPOT (ms):                                                      56.61
 ───────────────────────────── Inter-token Latency ──────────────────────────────
-Mean ITL (ms) :                                                     32.55
+Mean ITL (ms) :                                                     32.53
 Median ITL (ms) :                                                   25.22
 P99 ITL (ms) :                                                      205.11
 ────────────────────────────────────────────────────────────────────────────────

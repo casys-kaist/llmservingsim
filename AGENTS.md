@@ -1789,6 +1789,10 @@ arrival time to avoid busy-looping.
 - There is **one** `schedule()` for prefix caching on and off. The pool handles
   `enable_caching=False` the way vLLM does (allocate through the same free list, never
   index), so do not reintroduce a second scheduler
+- Follow vLLM V1's block release order: prepend released uncached blocks for
+  immediate reuse and append cached blocks for LRU eviction. Preserve the
+  caller's eviction order within each group; reference counts still decide
+  when a shared block can enter the free list.
 - Admission also refuses a request whose *whole* sequence would not fit, not just
   its first chunk (`--reserve-full-isl`, on by default, per-instance
   `reserve_full_isl`). Mirrors vLLM's `scheduler_reserve_full_isl`, `True` there
