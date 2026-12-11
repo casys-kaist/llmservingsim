@@ -68,6 +68,10 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
 
 ### Fixed
 
+- Cap CPU and CXL prefix-cache hits one token below the reached length, matching
+  the NPU tier. Requests whose length is a multiple of the storage chunk size
+  no longer match their full length from storage and stall in the waiting queue
+  ([#107](https://github.com/casys-kaist/LLMServingSim/issues/107)).
 - Count each P/D request's first output token, generated on the prefill
   instance, in the generated-token totals. Requests with a single output token
   now finish there instead of transferring KV and running an empty decode step

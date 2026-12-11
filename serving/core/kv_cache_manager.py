@@ -183,9 +183,12 @@ class TieredKVCacheManager:
         unless at least one whole coarse block is gained. The coarse block
         straddling the boundary is re-fetched -- transfers are block-granular.
         """
+        max_hit_len = max(0, req.num_tokens_reached - 1)
         for pool in self.lower_pools:
             coarse = pool.block_size
-            num_coarse_blocks = req.num_tokens_reached // coarse
+            # Cap at num_tokens_reached - 1 like the NPU tier: recalling every
+            # token leaves 0 new tokens for Scheduler._schedule_waiting to emit.
+            num_coarse_blocks = max_hit_len // coarse
             full_block_tokens = coarse * num_coarse_blocks
             if full_block_tokens - num_computed_tokens < coarse:
                 continue
@@ -544,11 +547,36 @@ def _selftest():
         if m.allocate_slots(f, 64) is not None:
             fillers.append(f)
     _, npu_hit, low_hit = m.get_computed_blocks(r)
-    assert npu_hit == 0 and low_hit == 512, (npu_hit, low_hit)
+    assert npu_hit == 0 and low_hit == 256, (npu_hit, low_hit)  # capped at 512-1 -> 1 coarse chunk
     for f in fillers:                               # ...then make room to resume
         m.free(f)
     m.take_traffic()
-    assert m.allocate_slots(r, 1, [], 0, low_hit) is not None
+    assert m.allocate_slots(r, 512 - low_hit, [], 0, low_hit) is not None
+    recall, _ = m.take_traffic()
+    assert recall == 1 * 16 * BYTES, recall
+    m.free(r)
+
+    # 513-token sequence recovers both 256-token chunks, leaving 1 token to compute
+    r513 = Req(list(range(10000, 10513)))
+    m.allocate_slots(r513, 513)
+    r513.num_computed_tokens = 513
+    _, wt = m.take_traffic()
+    assert wt == 2 * 16 * BYTES, wt
+    m.preempt(r513)
+    r513.num_computed_tokens = 0
+    m.req_to_blocks[r513.id] = []
+    m.num_cached_block.pop(r513.id, None)
+    fillers = []
+    for i in range(16):
+        f = Req(list(range(20000 + 100 * i, 20064 + 100 * i)))
+        if m.allocate_slots(f, 64) is not None:
+            fillers.append(f)
+    _, npu_hit, low_hit = m.get_computed_blocks(r513)
+    assert npu_hit == 0 and low_hit == 512, (npu_hit, low_hit)
+    for f in fillers:
+        m.free(f)
+    m.take_traffic()
+    assert m.allocate_slots(r513, 513 - low_hit, [], 0, low_hit) is not None
     recall, _ = m.take_traffic()
     assert recall == 2 * 16 * BYTES, recall
 
