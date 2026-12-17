@@ -91,7 +91,7 @@ def materialize_prefix(config, overrides):
         inner["layer_types"] = inner["layer_types"][:depth]
     mlp_layer_types = inner.get("mlp_layer_types")
     if isinstance(mlp_layer_types, list):
-        required_depth = max(source_depth, depth)
+        required_depth = depth if "mlp_layer_types" in overrides else max(source_depth, depth)
         if len(mlp_layer_types) < required_depth:
             raise ValueError(
                 f"mlp_layer_types has {len(mlp_layer_types)} entries, "
@@ -175,7 +175,7 @@ def text_config(cfg: dict[str, Any]) -> dict[str, Any]:
         # update above is safe -- except for the two the wrapper always sets.
         for key in ("num_hidden_layers", "num_local_experts", "num_experts",
                     "n_routed_experts", "moe_layer_freq", "layer_types",
-                    "sparse_attention_config", "hidden_size"):
+                    "mlp_layer_types", "sparse_attention_config", "hidden_size"):
             if key in inner:
                 merged[key] = inner[key]
         return merged
