@@ -2325,7 +2325,13 @@ def _emit_pp_pd_power(ctx, bctx):
     if ctx.power_model is None:
         return
     if ctx.pp_size > 1:
-        pp_comm = bctx.total_len * ctx.config['hidden_size'] * (ctx.pp_size - 1)
+        # vLLM sends hidden_states and residual across each of the pp_size - 1
+        # stage boundaries. Each TP rank sends a 1/tp slice and the receiving
+        # stage all-gathers the slices over TP, so the TP group moves the two
+        # tensors tp times per boundary: once point-to-point, tp - 1 in the gather.
+        activation_fp = dtype_bytes(ctx.config.get('torch_dtype', ctx.config.get('dtype')), ctx.fp)
+        boundary_bytes = 2 * bctx.total_len * ctx.config['hidden_size'] * activation_fp
+        pp_comm = boundary_bytes * ctx.tp_size * (ctx.pp_size - 1)
         ctx.power_model.add_link_energy_consumption(ctx.node_id, pp_comm)
     if ctx.pd_type == 'prefill':
         kv_comm = bctx.total_len * ctx.config['hidden_size'] * ctx.fp

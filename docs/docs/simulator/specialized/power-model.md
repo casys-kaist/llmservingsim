@@ -185,6 +185,14 @@ NPU (with a warning at startup).
 4. **Per-event energy is per-byte, not per-operation.** Link energy
    scales with traffic bytes, not collective count. Reducing
    `comm_size` is the lever, not reducing collective frequency.
+   With `pp_size > 1`, each step also adds the traffic vLLM sends
+   across each of the `pp_size - 1` stage boundaries: the hidden
+   state and the residual at activation width. Each TP rank sends a
+   `1 / tp_size` slice and the next stage all-gathers the slices over
+   TP, so one boundary costs
+   `2 × tokens × hidden_size × bytes × tp_size`. The simulated
+   clocks do not follow this rule: the trace's stage SEND/RECV
+   carries one full hidden state per TP rank, with no all-gather.
 5. **`--log-interval 0.1` makes the power log very noisy.** Default
    `1.0` is usually right for tracking trends; finer intervals
    produce smoother curves at the cost of longer log files.

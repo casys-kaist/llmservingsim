@@ -68,6 +68,12 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
 
 ### Fixed
 
+- Count pipeline-parallel link energy as the bytes vLLM moves at each stage
+  boundary: the hidden state and residual at activation width, sent as TP
+  slices and all-gathered on the next stage. It counted one hidden state in
+  elements, so a bf16 run reported `1 / (4 * tp_size)` of its PP link energy.
+  Simulated clocks are unchanged. See the
+  [power model](https://llmservingsim.ai/docs/simulator/specialized/power-model).
 - Report a request's `queuing_delay` from arrival to its first scheduling
   step, as vLLM records it. A prompt prefilled in several chunks, or preempted
   before its first token, reported the wait until its last prefill chunk
