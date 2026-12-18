@@ -29,6 +29,15 @@ values are truncated consistently, including when forwarded to vLLM after config
 This preserves the selected prefix; it does not certify catalog coverage or
 end-to-end accuracy for a new model family.
 
+Explicit `mlp_layer_types` lists follow the same prefix truncation in flat and
+nested `text_config` configurations, including when forwarded through
+`hf_overrides`. A source-config `mlp_layer_types` list must cover both the
+original and requested depths; an explicit `hf_overrides.mlp_layer_types`
+override must cover at least the requested depth (so either a prefix-sized list
+matching N or a full-depth list is accepted). Native DSA runtime admission
+validates the loaded `mlp_layer_types` prefix against the first N entries of
+the source list and retains the full source-depth list in model metadata.
+
 DeepSeek-V3.2 and GLM-5 native configs may populate `layer_types` with the cache
 label `deepseek_sparse_attention`. Stack resolution maps that label to the
 catalog's full-attention block axis, retaining sparse indexing as a separate

@@ -367,6 +367,13 @@ When reducing `num_hidden_layers`, retain the first N entries of an explicit
 positive integer within that list; retain the original model config unchanged.
 If `hf_overrides` explicitly supplies `layer_types`, slice that override too:
 vLLM applies it again after reading the materialized config.
+Apply the same prefix truncation and `hf_overrides` slicing to explicit
+`mlp_layer_types` lists in flat and nested `text_config` configurations.
+Source-config `mlp_layer_types` must cover `max(source_depth, N)`, whereas an
+explicit `hf_overrides.mlp_layer_types` override must cover at least `N`. In
+native DSA runtime admission (`_validated_effective_config`), validate an
+explicit `mlp_layer_types` list against its first `N` entries and keep the full
+source-depth list in the effective-config metadata.
 
 Attribution: the original layerwise-profile methodology (worker-extension hooks
 and single-GPU TP emulation via `hf_overrides`) is
