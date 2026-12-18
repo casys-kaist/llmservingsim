@@ -131,6 +131,14 @@ def _validated_effective_config(source, live):
             value = 'deepseek_v3'
         elif name == 'num_key_value_heads' and value is None:
             value = source['num_attention_heads']
+        elif name == 'mlp_layer_types' and isinstance(value, list):
+            depth = _positive(live.get('num_hidden_layers'), 'resolved prefix depth')
+            source_depth = _positive(source.get('num_hidden_layers'), 'source num_hidden_layers')
+            required_depth = max(source_depth, depth)
+            if len(value) < required_depth:
+                _fail(f'source mlp_layer_types has {len(value)} entries, '
+                      f'expected at least {required_depth}')
+            value = value[:depth]
         if target not in live:
             _fail(f'explicit source field is absent from resolved runtime config: {name}')
         _equal(live[target], value, f'live source geometry/config {name}')
@@ -153,6 +161,9 @@ def _validated_effective_config(source, live):
     # version and ALL other generated defaults, not only requested fields.
     result = copy.deepcopy({key: value for key, value in live.items()
                            if key not in ('num_hidden_layers', '_name_or_path')})
+    if isinstance(source.get('mlp_layer_types'), list):
+        source_depth = _positive(source.get('num_hidden_layers'), 'source num_hidden_layers')
+        result['mlp_layer_types'] = copy.deepcopy(source['mlp_layer_types'][:source_depth])
     if source.get('model_type') == 'glm_moe_dsa':
         # transformers 5.17 GlmMoeDsaConfig.__post_init__ derives these lists
         # from the instantiated prefix. Validate that prefix, then retain the
