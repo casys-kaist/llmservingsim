@@ -139,9 +139,10 @@ to it, and rejection rolls back with
 `num_computed_tokens -= num_rejected`. Three details that are easy to
 get wrong and are worth knowing the simulator handles:
 
-- **Rollback happens before the prefix cache hashes anything.** A
-  block holding a rejected token must never be indexed, or a later
-  request hits on text the model never emitted.
+- **Only confirmed prefixes can be reused.** The simulator can compute
+  block hashes from the full trace in advance. If verification reaches
+  token 16 but rejection leaves only 13 computed tokens, the first
+  16-token block stays out of the prefix cache.
 - **A verification step is classified by *why* it has many tokens.**
   `req.num_spec_scheduled > 0` files it as a speculative decode, not a
   prefill chunk: its `1 + N` queries share one sequence's KV read,

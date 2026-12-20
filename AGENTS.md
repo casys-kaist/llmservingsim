@@ -1939,8 +1939,10 @@ num_tokens + spec_tokens`, a request just catches up to it, and rejection rolls
 back with `num_computed_tokens -= num_rejected`. Three details that are easy to
 get wrong:
 
-- **Roll back before caching the prefix.** A block holding a rejected token
-  must never be hashed, or a later request hits on text the model never emitted
+- **Publish draft positions only after rollback.** `allocate_slots` indexes
+  the known prefix. In `add_done`, even the last prefill chunk can carry drafts.
+  Passing the provisional length to `cache_blocks` publishes trace hashes that
+  shortening the computed length cannot retract.
 - **Classify a spec step by why it has many tokens, not by the count.**
   `num_new > 1` files a verification step as a prefill chunk; the `1 + N`
   queries of one sequence share that sequence's KV read, a prefill chunk of the

@@ -65,6 +65,9 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
 
 ### Fixed
 
+- With speculative decoding, a request could skip work when another request's
+  drafts temporarily completed a cache block. Rejected drafts no longer make
+  that block reusable.
 - Count pipeline-parallel link energy as the bytes vLLM moves at each stage
   boundary: the hidden state and residual at activation width, sent as TP
   slices and all-gathered on the next stage. It counted one hidden state in

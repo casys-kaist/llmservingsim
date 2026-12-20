@@ -373,6 +373,10 @@ reproduces all nine published (rate, length) pairs to within 0.01 tokens.
 modern families range from 0.39 to 0.78, so there is nothing defensible to
 guess.
 
+With prefix caching enabled, a verification step can fill a block with draft
+tokens. Other requests can reuse that block only if the accepted prefix
+still fills it after rollback.
+
 `DECAY` draws a prefix of the draft, as vLLM accepts one: one uniform draw per
 step, so P(accepted >= i) is the per-position curve. A measured curve, such as
 the `position_acceptance` a `bench run --speculative-config` records, is passed
