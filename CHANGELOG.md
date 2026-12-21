@@ -145,6 +145,15 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
   entries had the activation dtype. Unquantized checkpoints and the shipped
   TP1 FP8 scenarios are unchanged. See
   [parallelism mechanics](https://llmservingsim.ai/docs/simulator/parallelism-mechanics).
+- Truncate explicit `mlp_layer_types` lists to the requested profiling prefix
+  depth, including inside nested `text_config` and when supplied through
+  `hf_overrides`. Source-config lists must still cover the original depth,
+  explicit `hf_overrides.mlp_layer_types` overrides may match either the
+  requested depth or the full depth, and native DSA runtime admission validates
+  the loaded prefix against the first N entries while keeping the full
+  source-depth schedule in metadata. See
+  [reduced model configurations](https://llmservingsim.ai/docs/profiler/running#reduced-model-configurations)
+  ([#89](https://github.com/casys-kaist/LLMServingSim/issues/89)).
 
 ## [v1.3.0] - 2026-10-19
 

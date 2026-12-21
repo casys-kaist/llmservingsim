@@ -65,7 +65,7 @@ def materialize_prefix(config, overrides):
     source_depth = inner.get("num_hidden_layers")
     for name, value in overrides.items():
         if (inner is result and name != "text_config") or name in inner or name in ("num_hidden_layers", "linear_attn_config",
-                                     "layer_types", "full_attention_interval"):
+                                     "layer_types", "full_attention_interval", "mlp_layer_types"):
             inner[name] = copy.deepcopy(value)
     depth = overrides.get("num_hidden_layers", source_depth)
     if depth is None:
@@ -89,6 +89,15 @@ def materialize_prefix(config, overrides):
                 index for index in inner["linear_attn_config"][name] if index <= depth]
     if isinstance(inner.get("layer_types"), list):
         inner["layer_types"] = inner["layer_types"][:depth]
+    mlp_layer_types = inner.get("mlp_layer_types")
+    if isinstance(mlp_layer_types, list):
+        required_depth = depth if "mlp_layer_types" in overrides else max(source_depth, depth)
+        if len(mlp_layer_types) < required_depth:
+            raise ValueError(
+                f"mlp_layer_types has {len(mlp_layer_types)} entries, "
+                f"expected at least {required_depth}"
+            )
+        inner["mlp_layer_types"] = mlp_layer_types[:depth]
     return result
 
 
@@ -166,7 +175,7 @@ def text_config(cfg: dict[str, Any]) -> dict[str, Any]:
         # update above is safe -- except for the two the wrapper always sets.
         for key in ("num_hidden_layers", "num_local_experts", "num_experts",
                     "n_routed_experts", "moe_layer_freq", "layer_types",
-                    "sparse_attention_config", "hidden_size"):
+                    "mlp_layer_types", "sparse_attention_config", "hidden_size"):
             if key in inner:
                 merged[key] = inner[key]
         return merged
