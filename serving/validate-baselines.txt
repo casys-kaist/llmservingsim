@@ -72,6 +72,8 @@ spec_sparse_mla 3216960053
 spec_sparse_gqa 1719869751
 spec_pp 1414952342
 spec_dp_ep 3795053247
+spec_prefix_reject 89091430
+spec_prefix_accept 44517369
 rtx4090_single 20106941997
 rtx4090_multi 17256331060
 accuracy:RTX4090/Llama-3.1-8B e9111ad60abd142a88b1dca6eb7ae888

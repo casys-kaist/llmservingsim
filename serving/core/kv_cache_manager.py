@@ -350,7 +350,7 @@ class TieredKVCacheManager:
     def cache_blocks(self, req, num_tokens):
         """Index every block of ``req`` that is now full, then write down.
 
-        Called from ``allocate_slots`` and again when a chunk completes, so it
+        Called from ``allocate_slots`` and again after verification, so it
         must be idempotent -- ``num_cached_block`` is what makes it so.
         """
         if not self.enable_caching:

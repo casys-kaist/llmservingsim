@@ -685,14 +685,15 @@ class Scheduler:
                 continue
             prefill_done_now = req.is_init and computed_after >= req.original_input
 
+            # allocate_slots already indexed the known prefix. Even the last
+            # prefill chunk can carry drafts, so publish new blocks only after
+            # the rejection rollback below.
             if prefill_done_now:
                 # TTFT is recorded exactly once. A resumed request has is_init
                 # cleared, so it can never overwrite its own TTFT.
                 req.is_init = False
                 req.set_ttft(finish)
                 prompt_t += num_new + req.prefix_cache_hit
-                if self.enable_prefix_caching and not stale:
-                    self.kv.cache_blocks(req, computed_after)
                 if self.pd_type == "prefill":
                     # The prefill instance ran through lm_head and the sampler, so
                     # the first output token exists: advance the reached length and
@@ -714,8 +715,6 @@ class Scheduler:
             elif num_new > 1:
                 # Chunk of a prefill, or a resumed request catching up.
                 prompt_t += num_new
-                if self.enable_prefix_caching and not stale:
-                    self.kv.cache_blocks(req, computed_after)
 
             # A token is produced exactly when the request has caught up to the
             # length it had reached. A resumed request recomputing its history

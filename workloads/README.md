@@ -106,6 +106,7 @@ and the format reference is
 | File | Description |
 | --- | --- |
 | `example_trace.jsonl` | Small example trace for quick testing |
+| `spec_prefix.jsonl` | The second prompt starts with the first prompt and its first four recorded output tokens |
 
 ## Generating workloads
 

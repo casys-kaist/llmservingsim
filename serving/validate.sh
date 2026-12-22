@@ -210,6 +210,11 @@ SCENARIOS=(
     "spec_pp|--cluster-config $C/single_node_hybrid_pp_instance.json --num-speculative-tokens 5 --dataset $TRACE --num-reqs 4"
     "spec_dp_ep|--cluster-config $C/single_node_sparse_mla_dp_ep_instance.json --num-speculative-tokens 4 --dataset $TRACE --num-reqs 4"
 
+    # Verification reaches 17 positions. Rejecting all four drafts leaves
+    # 13. Accepting all four lets the next request reuse a 16-token block.
+    "spec_prefix_reject|--cluster-config $C/single_node_single_instance.json --num-speculative-tokens 4 --spec-acceptance-rate 0 --dataset workloads/spec_prefix.jsonl"
+    "spec_prefix_accept|--cluster-config $C/single_node_single_instance.json --num-speculative-tokens 4 --spec-acceptance-rate 1 --dataset workloads/spec_prefix.jsonl"
+
     # --- a second hardware profile ---
     "rtx4090_single|--cluster-config $C/rtx4090_single_instance.json --dataset $SG_L --num-reqs 20"
     "rtx4090_multi|--cluster-config $C/rtx4090_multi_instance.json --dataset $SG_L --num-reqs 20"
