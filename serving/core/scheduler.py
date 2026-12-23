@@ -329,6 +329,16 @@ class Scheduler:
             if len(self.running) >= self.max_num_seqs:
                 break
             req = self.waiting[wait_idx]
+            if req.handoff_kv is not None:
+                # Prefilled on another instance, so only its next token is left
+                # to compute here.
+                if not self._admit_handoff(req):
+                    break
+                self.waiting.pop(wait_idx)
+                num_new = req.num_tokens - req.num_computed_tokens
+                scheduled.append((req, num_new, req.num_computed_tokens))
+                token_budget -= num_new
+                continue
             if req.arrival > cutoff:
                 # Arrival-sorted, so nothing behind it has arrived either.
                 break
@@ -702,13 +712,16 @@ class Scheduler:
                     committed = min(1, max(req.output - req.num_tokens_reached, 0))
                     req.num_tokens_reached += committed
                     gen_t += committed
-                    self.kv.free(req)
                     self._retire(req)
                     if req.num_tokens_reached >= req.output:
+                        self.kv.free(req)
                         self.logger.info("Request #%d is done", req.id)
                         req.add_latency(finish)
                         self.done.append(req)
                     else:
+                        # The blocks stay here until the decode instance has
+                        # room for them; _admit_handoff frees them.
+                        req.handoff_kv = self.kv
                         self.logger.info("Request #%d is prefill done, sent to decode instance", req.id)
                     end_reqs.append(req)
                     continue
@@ -809,14 +822,36 @@ class Scheduler:
     def add_decode(self, req):
         """Take over a request whose prefill ran on another instance.
 
-        The KV transfer itself is already charged: the prefill instance's trace
-        carries a per-layer send to the paired decode NPU. So this only claims
-        the blocks -- reporting no load bytes, or the transfer would be billed
-        twice.
+        It starts right away if there is room and nothing is ahead of it.
+        Otherwise it queues in ``waiting``, and its KV stays on the prefill
+        instance, so a congested decode side holds prefill memory too.
         """
         req.instance_id = self.instance_id
-        req.status = RequestStatus.RUNNING
+        req.status = RequestStatus.WAITING
+        num_blocks = self.kv.num_blocks_for(req.num_tokens_reached)
+        if num_blocks > self.kv.npu_pool.num_blocks:
+            # Waiting cannot help: it would not fit in an empty pool either.
+            raise RuntimeError(
+                f"[Scheduler] [node_id={self.node_id},inst={self.instance_id}] decode "
+                f"instance can never admit request {req.id}: {req.num_tokens_reached} "
+                f"tokens need {num_blocks} blocks and the whole pool has "
+                f"{self.kv.npu_pool.num_blocks}"
+            )
+        if self.waiting or not self._admit_handoff(req):
+            self.waiting.append(req)
+
+    def _admit_handoff(self, req):
+        """Move a prefilled request's KV here and start running it, if it fits.
+
+        Returns False, with nothing changed, when it does not. The KV transfer
+        itself is already charged: the prefill instance's trace carries a
+        per-layer send to the paired decode NPU. So this only claims the blocks
+        -- reporting no load bytes, or the transfer would be billed twice.
+        """
+        if len(self.running) >= self.max_num_seqs:
+            return False
         hit_blocks, num_npu_hit, num_lower_hit = self.kv.get_computed_blocks(req)
+        req.storage_hit_pool = None     # a P/D handoff is not a recall
         num_computed = req.num_computed_tokens
         # allocate_slots computes total_computed = req.num_computed_tokens +
         # num_npu_hit + num_lower_hit + num_new_tokens. Temporarily reset
@@ -832,14 +867,12 @@ class Scheduler:
         finally:
             req.num_computed_tokens = num_computed
         if blocks is None:
-            raise RuntimeError(
-                f"[Scheduler] [node_id={self.node_id},inst={self.instance_id}] decode "
-                f"instance cannot admit request {req.id}: {req.num_tokens_reached} tokens "
-                f"need more blocks than the pool has free "
-                f"({self.kv.npu_pool.get_num_free_blocks()} of {self.kv.npu_pool.num_blocks})"
-            )
-        self.kv.take_traffic()          # a P/D handoff is not a recall
+            return False
+        req.handoff_kv.free(req)
+        req.handoff_kv = None
+        req.status = RequestStatus.RUNNING
         self.running.append(req)
+        return True
 
     def is_request_empty(self):
         return not self.waiting and not self.running and not self.inflight

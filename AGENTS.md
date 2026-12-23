@@ -1842,6 +1842,11 @@ arrival time to avoid busy-looping.
   batches without `Batch.preemptions` (`_is_stale`) hits `cache_blocks` `KeyError`,
   negative `num_computed_tokens` on spec rollback, double completion, premature resume, and
   stale P/D prefill handoff
+- A P/D handoff the decode instance cannot admit yet (no blocks, no `max_num_seqs` slot,
+  or something already waiting) queues in its `waiting`. `Request.handoff_kv` points at the
+  prefill instance's KV manager, which keeps the blocks until `_admit_handoff` has claimed
+  them on the decode side, so decode congestion holds prefill memory. Do not free them in
+  `add_done`. The KV transfer stays charged in the prefill trace, not at admission
 - `num_tokens_reached` (prompt + generated) must never be derived from
   `num_computed_tokens`: preemption resets the latter to 0
 - Preemption is vLLM verbatim, including `num_computed_tokens = 0`. That is **not**
