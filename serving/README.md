@@ -346,7 +346,8 @@ cache lookup. Add custom scheduling policies here.
 Routes incoming requests across instances in real-time based on current system state.
 Default policy `LOAD` uses vLLM-style weighted least-loaded scoring (`waiting * 4 + running`).
 Requests are routed at their arrival time during the simulation loop, not upfront.
-Handles request transfer in Prefill/Decode disaggregation mode.
+Handles request transfer in Prefill/Decode disaggregation mode. A request the decode
+instance cannot admit yet waits in that instance's queue.
 
 ### `gate_function.py`
 

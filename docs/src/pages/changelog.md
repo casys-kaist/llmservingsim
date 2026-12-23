@@ -68,6 +68,12 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
 
 ### Fixed
 
+- Queue P/D requests when the decode instance is out of KV blocks instead of
+  aborting the simulation, and apply its `--max-num-seqs`, which handoffs
+  ignored. A queued request keeps its KV on the prefill instance until the
+  decode instance admits it. See
+  [continuous batching](https://llmservingsim.ai/docs/simulator/scheduling/continuous-batching#pd-handoff)
+  ([#47](https://github.com/casys-kaist/LLMServingSim/issues/47)).
 - With speculative decoding, a request could skip work when another request's
   drafts temporarily completed a cache block. Rejected drafts no longer make
   that block reusable.

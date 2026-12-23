@@ -94,8 +94,8 @@ python -m serving \
 
 The `P=` and `D=` counts are per-role batch sizes. The decode
 instance's KV cache grows over time as requests transfer in; the
-prefill instance's KV cache stays bounded by the requests currently
-being prefilled.
+prefill instance's KV cache holds the requests currently being
+prefilled, plus any that are waiting for room on the decode instance.
 
 ## What's interesting
 
@@ -108,7 +108,9 @@ being prefilled.
 - **Memory utilization differs sharply.** Prefill instance's KV cache
   is "in flight" only; decode instance accumulates KV blocks for
   every active request. With a long-running workload the decode
-  instance is usually the memory bottleneck.
+  instance is usually the memory bottleneck. Once it is full, handed-off
+  requests [wait](../../simulator/scheduling/continuous-batching#pd-handoff)
+  with their KV still on the prefill instance.
 - **Production parallel.** This pattern is what
   [DistServe](https://arxiv.org/abs/2401.09670) and Mooncake
   popularized. Tuning the prefill:decode replica ratio is the main

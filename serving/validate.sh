@@ -153,6 +153,10 @@ SCENARIOS=(
     "pd_per_instance_config|--cluster-config $C/single_node_pd_per_instance_config.json --dataset $TRACE --num-reqs 10"
     "pd_sharegpt|--cluster-config $C/single_node_pd_instance.json --dataset $SG_L --num-reqs 20"
     "moe_pd|--cluster-config $C/single_node_moe_pd_instance.json --dataset $TRACE --num-reqs 10"
+    # Handoffs the decode instance cannot admit yet: no free KV blocks, then no
+    # free --max-num-seqs slot. Everything above admits each one on arrival.
+    "saturated_pd|--cluster-config $C/single_node_pd_instance.json --npu-memory-utilization 0.18 --dataset $SG_L --num-reqs 20"
+    "pd_max_num_seqs_4|--cluster-config $C/single_node_pd_instance.json --max-num-seqs 4 --dataset $SG_L --num-reqs 20"
     "heterogeneous|--cluster-config $C/single_node_heterogeneous.json --dataset $SG_Q32 --num-reqs 10"
 
     # --- PIM offloading ---
