@@ -334,7 +334,7 @@ class MemoryModel():
         pages_per_layer = (2 if self.enable_prefix_caching else 1) \
             + self.num_speculative_tokens
         pages = mamba_layers * pages_per_layer
-        blocks = -(-pages // (pages_per_block * max(self.pp_size, 1)))
+        blocks = -(-pages // pages_per_block)
         self.logger.info(
             "NPU: %d mamba layer(s) x %d page(s) = %d page(s) per request "
             "(%s mode) -> %d block(s)",
