@@ -68,6 +68,9 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
 
 ### Fixed
 
+- Speculative verification no longer inflates prompt throughput. One-token
+  prefill chunks now count, and hybrid models no longer roll back prompt
+  tokens when block alignment cuts off a draft.
 - With speculative decoding, a request could skip work when another request's
   drafts temporarily completed a cache block. Rejected drafts no longer make
   that block reusable.
