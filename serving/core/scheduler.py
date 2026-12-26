@@ -207,6 +207,14 @@ class Scheduler:
                     current, scheduled, token_budget, cutoff=current)
 
         if not scheduled:
+            if (self.waiting and self.waiting[0].arrival <= current
+                    and not (self.running or self.inflight or preempted)):
+                # Nothing is left to finish and make room, so this deadlocks the run.
+                raise RuntimeError(
+                    f"[Scheduler] [node_id={self.node_id},inst={self.instance_id}] "
+                    f"request {self.waiting[0].id} can never be scheduled: it exceeds the "
+                    f"KV cache or, without chunked prefill, --max-num-batched-tokens"
+                )
             return None
         return self._build_batch(current, sys, scheduled)
 

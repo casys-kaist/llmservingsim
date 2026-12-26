@@ -65,6 +65,10 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
 
 ### Fixed
 
+- Stop with an error when a request can never run because it is larger than the
+  whole KV cache, or because its prompt exceeds `--max-num-batched-tokens` with
+  chunked prefill off. The simulation used to run forever without an error,
+  holding up every request behind it.
 - With speculative decoding, a request could skip work when another request's
   drafts temporarily completed a cache block. Rejected drafts no longer make
   that block reusable.
