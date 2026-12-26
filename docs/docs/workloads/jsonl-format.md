@@ -175,6 +175,7 @@ What that means in practice:
 | Non-integer token counts | `int()` coerces silently where it can (`"133"` works, `13.7` truncates), raises `ValueError` otherwise |
 | `len(input_tok_ids) != input_toks` | Accepted. Changes only how much of the prompt is hashable |
 | Negative `arrival_time_ns` | Accepted. The request sorts to the front and is routed on the first iteration |
+| Request larger than the whole KV cache, or a prompt over `--max-num-batched-tokens` without chunked prefill | Accepted here. With the default `--reserve-full-isl`, the run stops with a `RuntimeError` naming the request once nothing else is left to run |
 | Empty `sub_requests` | Line skipped silently, contributing no requests |
 | Duplicate `session_id` | The later session **overwrites** the earlier one in `_deferred_sessions`. Completions from *either* session then release the later session's sub-requests, so the earlier chain never advances and the later one is driven twice |
 
