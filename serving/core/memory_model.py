@@ -5,6 +5,7 @@ from .utils import (
     num_experts as _num_experts, num_mtp_layers,
 )
 from profiler.core.stack import LayerSpec
+from .config_builder import get_device
 from .block_pool import Device, BlockPool, PrefixCacheStats
 from .kv_cache_manager import TieredKVCacheManager, request_block_hashes
 from .logger import get_logger
@@ -175,7 +176,7 @@ class MemoryModel():
     an allocation that cannot be satisfied says so in the call that asks.
     """
 
-    def __init__(self, model, instance_id, node_id, num_npus, tp_size, npu_mem, cpu_mem, block_size, fp, enable_prefix_caching, enable_prefix_sharing, prefix_pool, prefix_storage, cxl_mem=0, ep_size=1, pp_size=1, kv_cache_dtype='auto', npu_memory_utilization=1.0, num_speculative_tokens=0):
+    def __init__(self, model, instance_id, node_id, num_npus, tp_size, npu_mem, cpu_mem, block_size, fp, enable_prefix_caching, enable_prefix_sharing, prefix_pool, prefix_storage, cxl_mem=0, ep_size=1, pp_size=1, kv_cache_dtype='auto', npu_memory_utilization=1.0, num_speculative_tokens=0, *, placement):
         self.model = model
         self.node_id = node_id
         self.instance_id = instance_id
@@ -193,6 +194,7 @@ class MemoryModel():
         self.prefix_storage = prefix_storage
         self.npu_memory_utilization = npu_memory_utilization
         self.num_speculative_tokens = int(num_speculative_tokens or 0)
+        self.placement = placement
 
         self.config = get_config(model)
         self.kv_fp = kv_element_bytes(self.config, self.fp, kv_cache_dtype)  # KV cache bytes per element
@@ -377,7 +379,7 @@ class MemoryModel():
                                  node_id=self.node_id, instance_id=self.instance_id)
 
     def get_weight(self):
-        """Per-GPU model weight in bytes.
+        """Per-GPU bytes of the model weights that ``placement`` keeps on the NPU.
 
         Walks the architecture yaml's blocks and the checkpoint's own per-layer
         composition, so a heterogeneous stack is weighed layer by layer: on
@@ -401,24 +403,20 @@ class MemoryModel():
         shared = arch.get("shared") or {}
 
         weight = sum(
-            self._layer_weight(name)
+            self._layer_weight(None, name)
             for name in (shared.get("prologue") or []) + (shared.get("head") or [])
         )
 
-        # One built weight per distinct block shape, then the **heaviest**
-        # contiguous run of this rank's layers. Taking the first
+        # The **heaviest** contiguous run of this rank's layers. Taking the first
         # ``n_layer // pp`` would understate a heterogeneous stack: DeepSeek's
         # first three layers are the cheap dense ones, so on pp=2 the first
         # window is the light half and the check this feeds would pass a
         # configuration that does not fit.
         stack = get_layer_stack(self.model)
-        per_shape: dict = {}
-        for spec in set(stack):
-            per_shape[spec] = sum(
-                self._layer_weight(name)
-                for name in self._block_layer_names(arch, spec)
-            )
-        per_layer = [per_shape[spec] for spec in stack]
+        per_layer = [
+            sum(self._layer_weight(i, name) for name in self._block_layer_names(arch, spec))
+            for i, spec in enumerate(stack)
+        ]
         per_stage = -(-len(per_layer) // pp)  # ceil, the fullest stage
         weight += max(
             sum(per_layer[i:i + per_stage])
@@ -449,8 +447,8 @@ class MemoryModel():
                 + list(group.get("post_attn") or [])
                 + list((blocks.get("mlp") or {}).get(spec.mlp) or []))
 
-    def _layer_weight(self, name):
-        """One canonical layer's per-rank parameter bytes.
+    def _layer_weight(self, layer_num, name):
+        """One canonical layer's per-rank parameter bytes, 0 if placed off the NPU.
 
         ``moe`` shards by EP, everything else by TP — the same split
         ``calculate_sizes`` documents.
@@ -459,7 +457,7 @@ class MemoryModel():
         _, weight, _ = calculate_sizes(
             self.model, name, 1, kv_len=1, parallel=parallel, fp=self.fp,
         )
-        return weight
+        return weight if get_device(self.placement, layer_num, name, "weights") == "LOCAL" else 0
 
     # -------------------- KV sizing math --------------------
 

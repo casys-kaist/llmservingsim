@@ -2157,12 +2157,13 @@ rule does not establish arbitrary runtime indexer dtypes or whole-model TP
 correctness. Unknown indexer layouts and malformed M3 geometry are refused.
 
 `get_weight()` walks the architecture yaml's blocks and the checkpoint's own
-per-layer composition (`utils.get_architecture` / `utils.get_layer_stack`), one
-built weight per distinct block shape. It used to sum a hardcoded
+per-layer composition (`utils.get_architecture` / `utils.get_layer_stack`). It
+used to sum a hardcoded
 `layernorm + qkv_proj + o_proj + layernorm + mlp`, which cannot describe MLA
 (no `qkv_proj`) or a hybrid stack. For PP it takes the **heaviest** contiguous
 window of layers, since the first window is the light one on a stack whose
-leading layers are dense.
+leading layers are dense. Only layers whose `placement` keeps `weights` on the
+NPU count.
 
 `kv_bytes_per_token_per_layer()` is the one place that knows the KV shapes, and
 they are not interchangeable:

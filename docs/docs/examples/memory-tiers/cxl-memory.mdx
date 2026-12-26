@@ -122,22 +122,20 @@ python -m serving \
 ## Expected output
 
 ```text
-[10.0s] Avg prompt throughput: 624.0 tokens/s, Avg generation throughput: 180.0 tokens/s
-        ├─Running Instance[0]: 4 reqs, Waiting: 1 reqs, Total # 1 NPUs, Each NPU Memory Usage 12412.51 MB (12.622 % Used), Prefix Cache Hit ratio 12.40 %, (3712 / 29944)
-        ├─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used
-        └─CXL[0]/Instance[0]: Total CXL Device Memory Usage 3276.80 MB, 3.200 % Used
-[11.0s] Avg prompt throughput: 641.0 tokens/s, Avg generation throughput: 190.0 tokens/s
-        ├─Running Instance[0]: 4 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 12486.51 MB (12.697 % Used), Prefix Cache Hit ratio 12.88 %, (4096 / 31801)
-        ├─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used
-        └─CXL[0]/Instance[0]: Total CXL Device Memory Usage 3379.20 MB, 3.300 % Used
+[1.0s] Avg prompt throughput: 97.0 tokens/s, Avg generation throughput: 30.0 tokens/s
+        ├─Running Instance[0]: 9 reqs, Waiting: 1 reqs, Total # 1 NPUs, Each NPU Memory Usage 30.00 MB (0.031 % Used), Prefix Cache Hit ratio 0.00 %, (0 / 115)
+        └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used
+[2.0s] Avg prompt throughput: 23.0 tokens/s, Avg generation throughput: 88.0 tokens/s
+        ├─Running Instance[0]: 8 reqs, Waiting: 0 reqs, Total # 1 NPUs, Each NPU Memory Usage 32.00 MB (0.033 % Used), Prefix Cache Hit ratio 0.00 %, (0 / 120)
+        └─Node[0]: Total CPU Memory Usage 0.00 MB, 0.000 % Used
 ```
 
-The `CXL[0]/Instance[0]` form is what you get **without**
-`--enable-prefix-sharing`: one branch per prefix-caching instance. With
-sharing on, the branches become `CXL[i]`, one per device.
+NPU memory holds only the KV cache, because every weight lives on CXL. The
+same run with weights on the NPU uses about 15,350 MB.
 
-`npu_mem` is dramatically lower than the NPU-only baseline because
-weights live on CXL. `cxl_mem` is reported per-device.
+With `--prefix-storage CXL`, a line for the CXL prefix cache follows:
+`CXL[0]/Instance[0]`, one per prefix-caching instance, or `CXL[0]` with
+`--enable-prefix-sharing`.
 
 ## What's interesting
 

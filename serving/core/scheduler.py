@@ -37,7 +37,7 @@ class Scheduler:
                  enable_chunked_prefill=False,
                  long_prefill_token_threshold=0, cxl_mem=0, ep_size=1, kv_cache_dtype='auto',
                  npu_memory_utilization=1.0, reserve_full_isl=True,
-                 acceptance_model=None, async_scheduling=True):
+                 acceptance_model=None, async_scheduling=True, *, placement):
         self.model = model
         self.config = get_config(model)
         self.node_id = node_id
@@ -149,7 +149,8 @@ class Scheduler:
                                   pp_size=pp_size, kv_cache_dtype=kv_cache_dtype,
                                   npu_memory_utilization=npu_memory_utilization,
                                   num_speculative_tokens=(
-                                      acceptance_model.N if acceptance_model else 0))
+                                      acceptance_model.N if acceptance_model else 0),
+                                  placement=placement)
         self.kv = self.memory.kv
 
         self.logger = get_logger(self.__class__, node_id=node_id, instance_id=instance_id)

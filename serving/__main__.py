@@ -874,6 +874,7 @@ def main():
             async_scheduling=inst_cfg["async_scheduling"],
             acceptance_model=_build_acceptance_model(
                 instance["model_name"], inst_cfg, instance["node_id"], instance_id),
+            placement=placement[instance_id],
         ))
 
     # The derived KV capacity, not the utilization fraction, is what decides
