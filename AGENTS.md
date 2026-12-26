@@ -1952,7 +1952,8 @@ back with `num_computed_tokens -= num_rejected`. Three details that are easy to
 get wrong:
 
 - **Publish draft positions only after rollback.** `allocate_slots` indexes
-  the known prefix. In `add_done`, even the last prefill chunk can carry drafts.
+  the known prefix. The last prefill chunk samples the first token. Only
+  the next step can verify drafts, and preemption clears them.
   Passing the provisional length to `cache_blocks` publishes trace hashes that
   shortening the computed length cannot retract.
 - **Classify a spec step by why it has many tokens, not by the count.**
