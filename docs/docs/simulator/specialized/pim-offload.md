@@ -108,6 +108,8 @@ configured memory capacity. Each decode request is split into
 visits requests from longest to shortest and assigns each item to the
 currently least-loaded channel, adding that request's length to its load.
 It does not assign channels by a fixed attention-head index formula.
+A request's length is its prompt plus the tokens generated so far, so its
+decode attention gets slower as the output grows.
 
 The emitter wraps each channel's work in `PIM <channel>` markers and closes
 the group with `PIM END`; ASTRA-Sim models the channel branches in parallel.

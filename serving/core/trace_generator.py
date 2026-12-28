@@ -2931,8 +2931,8 @@ def generate_event(alarm, inputs_root=None):
 # Greedy Min-Load Bin Packing Algorithm for PIM Attention Load Balancing
 def _attn_load_balancer(requests, tp_size, pim_channels=0, channel_split=1):
 
-    # Sort all requests by input length in descending order (longest first)
-    requests = sorted(requests, key=lambda r: r.input, reverse=True)
+    # Sort all requests by current length in descending order (longest first)
+    requests = sorted(requests, key=lambda r: r.num_computed_tokens, reverse=True)
     prefill_len = 0
     decode_lens = [[] for _ in range(pim_channels)]
     decode_loads = [0 for _ in range(pim_channels)]
@@ -2947,8 +2947,8 @@ def _attn_load_balancer(requests, tp_size, pim_channels=0, channel_split=1):
             # For decode with attn offloading, choose the PIM channel with the smallest decode load
             for channel in range(channel_split): # one channel can handle multiple heads if load is still small
                 pim_id = min(range(pim_channels), key=lambda i: decode_loads[i])
-                decode_lens[pim_id].append(req.input)
-                decode_loads[pim_id] += req.input
+                decode_lens[pim_id].append(req.num_computed_tokens)
+                decode_loads[pim_id] += req.num_computed_tokens
 
     return prefill_len, decode_lens
 

@@ -56,9 +56,9 @@ moe_pd 2196408786
 saturated_pd 19998097230
 pd_max_num_seqs_4 43577035274
 heterogeneous 22899393764
-pim 1657635768
-pim_sub_batch 2655816613
-pim_dual_node 1655641167
+pim 1667888474
+pim_sub_batch 2656856869
+pim_dual_node 1653614398
 power 1677097640
 agentic_single 55372646951
 agentic_moe_dp_ep 51260101393
