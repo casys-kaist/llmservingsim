@@ -63,8 +63,8 @@ Three tiers, each represented by a separate counter on the
 | Tier | Object | Capacity from | Holds |
 | --- | --- | --- | --- |
 | **NPU** | `npu_used` | `npu_mem.mem_size` × `num_npus` | Weights (per-rank), active KV cache, NPU prefix cache |
-| **CPU** | `cpu_used` | `cpu_mem.mem_size` (per node) | CPU prefix pool, evicted KV blocks, model weight staging |
-| **CXL** *(optional)* | `cxl_used[device_id]` | `cxl_mem.mem_size` × `num_devices` | CXL-resident weights / KV / prefix pool depending on placement |
+| **CPU** | `cpu_used` | `cpu_mem.mem_size` (per node) | CPU prefix pool, evicted KV blocks |
+| **CXL** *(optional)* | `cxl_used[device_id]` | `cxl_mem.mem_size` × `num_devices` | KV / prefix pool depending on placement |
 
 Capacity comes from the cluster config; usage is tracked at runtime.
 Exceeding capacity at startup (e.g., `weight_per_gpu > npu_mem`) is
@@ -112,6 +112,10 @@ composition gives 671.878B; subtracting the sparse indexer's 0.852B leaves
 671.026B, which is DeepSeek-V3's published 671B — and the difference is exactly
 what V3.2 adds over V3.
 :::
+
+Only layers whose `placement` keeps `weights` on `npu` are counted. Placing
+weights on `cpu` or `cxl:<id>` leaves that room to the KV cache; their bytes
+are not charged to the CPU or CXL capacity.
 
 This bytes amount is reserved on every NPU at startup and never
 freed. If `weight_per_gpu > npu_mem.mem_size`, the simulator exits
@@ -374,7 +378,8 @@ Per-node CPU memory (and per-device CXL memory) hold:
   enabled).
 - **Weights placed there explicitly** via the `placement` field in
   the cluster config (e.g., `"weights": "cxl:0"` for some decoder
-  blocks on CXL device 0). See
+  blocks on CXL device 0). These cost access time but are not counted
+  against capacity. See
   **[Examples → CXL memory](/docs/examples/memory-tiers/cxl-memory)**
   for the placement rule syntax.
 

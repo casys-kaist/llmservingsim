@@ -577,7 +577,8 @@ Structural, in `config_builder.py`:
   `profiler/perf/<hardware>/<model_name>/<variant>/tp<tp_size>/`.
 
 Memory, in `memory_model.py`, evaluated **per GPU** (weights are
-already sharded by `tp_size` / `ep_size`):
+already sharded by `tp_size` / `ep_size`, and only layers whose
+`placement` keeps `weights` on `npu` count):
 
 - `weight_per_gpu <= npu_mem.mem_size`, ignoring `mem_util`. Failing
   this raises `Model size ...GB exceeds total NPU memory ...GB`.
