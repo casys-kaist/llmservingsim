@@ -65,6 +65,9 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
 
 ### Fixed
 
+- Reserve the full per-request state memory for hybrid models under pipeline
+  parallelism. The block count was divided by `pp_size` twice, so a tight KV
+  cache admitted more requests at once than it should.
 - Stop with an error when a request can never run because it is larger than the
   whole KV cache, or because its prompt exceeds `--max-num-batched-tokens` with
   chunked prefill off. The simulation used to run forever without an error,
