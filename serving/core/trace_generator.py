@@ -9,7 +9,7 @@ from .utils import (
 )
 import pandas as pd
 import yaml
-from .memory_model import calculate_sizes, kv_element_bytes
+from .memory_model import calculate_sizes, full_cluster_kv_bytes_per_token, kv_element_bytes
 from .communication import dtype_bytes, vocab_shard_size
 from .gate_function import GateRouter
 from .config_builder import get_device
@@ -164,13 +164,13 @@ class PowerAccumulator:
     npu_latencies_ns: list
     pim_latencies_ns: list
     dram_weight_bytes: int
-    link_data_bytes: int
+    link_data_bytes: int  # one rank's; flush charges the whole TP group
 
     def flush(self, ctx, enable_attn_offloading=False):
         if ctx.power_model is None:
             return
         ctx.power_model.add_dram_energy_consumption(ctx.node_id, self.dram_weight_bytes)
-        ctx.power_model.add_link_energy_consumption(ctx.node_id, self.link_data_bytes)
+        ctx.power_model.add_link_energy_consumption(ctx.node_id, self.link_data_bytes * ctx.tp_size)
         for lat in self.npu_latencies_ns:
             ctx.power_model.add_npu_active_energy_consumption(ctx.hardware, ctx.node_id, lat, num_npus=ctx.tp_size)
         if enable_attn_offloading:
@@ -1407,14 +1407,10 @@ def _emit_layer(ctx, bctx, layer_name, lines, power_acc, batch_tag='NONE', layer
         power_acc.npu_latencies_ns.append(latency_ns)
         if wt_loc != 'LOCAL':
             power_acc.dram_weight_bytes += wt
-        if comm_size > 0:
+        # generate_trace charges the P/D KV send, whose comm_type is NONE.
+        if comm_type != 'NONE':
             collective = comm_type.split(':', 1)[0].lower()
-            if collective == 'none':
-                # Point-to-point (the P/D KV send): the bytes cross the link once,
-                # with no ring amplification.
-                power_acc.link_data_bytes += comm_size
-            else:
-                power_acc.link_data_bytes += total_ring_data(comm_size, ctx.tp_size, collective=collective)
+            power_acc.link_data_bytes += total_ring_data(comm_size, ctx.tp_size, collective=collective)
 
     return latency_ns
 
@@ -1739,9 +1735,12 @@ def _emit_moe_block(ctx, bctx, lines, power_acc, layer_num, batch_id_str, batch_
             power_acc.link_data_bytes += total_ring_data(
                 chunk_bytes, ctx.tp_size, collective="allgather")
 
-    # Post-expert ReduceScatter power (combine)
+    # Post-expert power (combine): ReduceScatter over EP, or AllReduce over TP
     if power_acc is not None and ep_total > 1:
-        power_acc.link_data_bytes += total_ring_data(combine_comm_size, ep_total, collective="reducescatter")
+        if dp_active:
+            power_acc.link_data_bytes += total_ring_data(combine_comm_size, ep_total, collective="reducescatter")
+        else:
+            power_acc.link_data_bytes += total_ring_data(combine_comm_size, ctx.tp_size, collective="allreduce")
 
 
 # ======================================================================
@@ -2313,15 +2312,15 @@ def _emit_final_layers(ctx, bctx, rows, batch_tag='NONE'):
             ctx.power_model.add_npu_active_energy_consumption(ctx.hardware, ctx.node_id, lat, num_npus=ctx.tp_size)
             comm, size = _shared_tp_collective(ctx, bctx, layer_name)
             if size:
-                ctx.power_model.add_link_energy_consumption(ctx.node_id, total_ring_data(
+                ctx.power_model.add_link_energy_consumption(ctx.node_id, ctx.tp_size * total_ring_data(
                     size, ctx.tp_size, collective=comm.split(':')[0].lower()))
             if get_device(ctx.placement, None, layer_name, "weights") != 'LOCAL':
                 _, wt, _ = calculate_sizes(ctx.model, layer_name, bctx.total_len, parallel=ctx.tp_size, fp=ctx.fp)
                 ctx.power_model.add_dram_energy_consumption(ctx.node_id, wt)
 
 
-def _emit_pp_pd_power(ctx, bctx):
-    """Emit pipeline parallelism and P/D sync power."""
+def _emit_pp_power(ctx, bctx):
+    """Emit pipeline parallelism power."""
     if ctx.power_model is None:
         return
     if ctx.pp_size > 1:
@@ -2333,10 +2332,6 @@ def _emit_pp_pd_power(ctx, bctx):
         boundary_bytes = 2 * bctx.total_len * ctx.config['hidden_size'] * activation_fp
         pp_comm = boundary_bytes * ctx.tp_size * (ctx.pp_size - 1)
         ctx.power_model.add_link_energy_consumption(ctx.node_id, pp_comm)
-    if ctx.pd_type == 'prefill':
-        kv_comm = bctx.total_len * ctx.config['hidden_size'] * ctx.fp
-        out_size = bctx.lm_head_len * ctx.config['hidden_size'] * ctx.fp
-        ctx.power_model.add_link_energy_consumption(ctx.node_id, kv_comm + out_size)
 
 
 # ======================================================================
@@ -2363,7 +2358,7 @@ def _emit_prologue(ctx, bctx, rows, batch_tag='NONE'):
                 ctx.hardware, ctx.node_id, lat, num_npus=ctx.tp_size)
             comm, size = _shared_tp_collective(ctx, bctx, layer_name)
             if size:
-                ctx.power_model.add_link_energy_consumption(ctx.node_id, total_ring_data(
+                ctx.power_model.add_link_energy_consumption(ctx.node_id, ctx.tp_size * total_ring_data(
                     size, ctx.tp_size, collective=comm.split(':')[0].lower()))
             if get_device(ctx.placement, None, layer_name, "weights") != 'LOCAL':
                 _, wt, _ = calculate_sizes(ctx.model, layer_name, bctx.total_len,
@@ -2462,7 +2457,7 @@ def _synthesize_trace(hardware, model, config, tp_size, pp_size, local_ep, ep_to
     # Final layers
     _emit_final_layers(ctx, bctx, rows)
     _emit_drafter(ctx, bctx, rows, str(batch.batch_id))
-    _emit_pp_pd_power(ctx, bctx)
+    _emit_pp_power(ctx, bctx)
 
 
     return rows, block_starts
@@ -2566,7 +2561,7 @@ def _synthesize_interleaved_trace(hardware, model, config, tp_size, pp_size, loc
     _emit_final_layers(ctx, bctx2, rows, 'BATCH_2')
     _emit_drafter(ctx, bctx2, rows, f"{batches[1].batch_id}.1", 'BATCH_2')
 
-    _emit_pp_pd_power(ctx, bctx1)
+    _emit_pp_power(ctx, bctx1)
 
 
     # Sub-batch interleaving leaves both sub-batches mid-block at every
@@ -2737,6 +2732,9 @@ def generate_trace(batch, hardware, tp_size, pp_size, local_ep, ep_total, pd_typ
             power_model.add_dram_energy_consumption(node_id, evict_size)
 
     if power_model is not None:
+        if pd_type == 'prefill':
+            power_model.add_link_energy_consumption(
+                node_id, batch.pd_kv_send_tokens * full_cluster_kv_bytes_per_token(model, fp * 8, kv_cache_dtype))
         power_model.print_log(node_id)
 
     # instance type

@@ -148,9 +148,9 @@ These two trip up new contributors most often:
 - **Profiler CSVs store microseconds (`time_us` column).** The
   simulator multiplies by 1000 and rounds to nanoseconds at load
   time. Don't divide twice.
-- **Communication sizes describe the collective's full logical tensor, not
-  a Ring chunk.** AllReduce uses the input bytes on one rank, AllGather the
-  gathered output bytes, and ReduceScatter the full input bytes. Ring derives
+- **Communication sizes describe the collective's input, not a Ring
+  chunk.** AllReduce uses the input bytes on one rank, AllGather the bytes
+  one rank contributes, and ReduceScatter the full input bytes. Ring derives
   its per-rank chunks internally; do not divide twice or sum replicated
   AllReduce inputs. See [parallelism mechanics](/docs/simulator/parallelism-mechanics).
 

@@ -185,6 +185,14 @@ NPU (with a warning at startup).
 4. **Per-event energy is per-byte, not per-operation.** Link energy
    scales with traffic bytes, not collective count. Reducing
    `comm_size` is the lever, not reducing collective frequency.
+   A collective over `N` ranks is charged for the Ring traffic of every
+   rank in the instance's TP group. Each rank sends
+   `2 × (N - 1) / N` of the tensor in an AllReduce, `(N - 1) / N` of it in
+   a ReduceScatter, and its own chunk `N - 1` times in an AllGather.
+   Instances of a DP group each charge their own ranks. A P/D prefill
+   instance charges the KV cache of the tokens it hands off, once. The
+   simulated clocks do not follow the P/D rule: the trace sends KV only
+   from `qkv_proj` layers, so MLA models send none.
    With `pp_size > 1`, each step also adds the traffic vLLM sends
    across each of the `pp_size - 1` stage boundaries: the hidden
    state and the residual at activation width. Each TP rank sends a
