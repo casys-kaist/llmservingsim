@@ -187,14 +187,17 @@ class PowerModel:
 
     # ------------------- Helper Functions ------------------ #
 
-# Compute total data movement (bytes, bits) for ring-based collectives.
+# Bytes one rank sends in a ring-based collective. L_bytes is sized as ASTRA-Sim
+# takes it: one rank's chunk for an all-gather, the full tensor otherwise.
 def total_ring_data(L_bytes: float, N: int, collective: str = "allreduce"):
     S = L_bytes / N  # local tensor per GPU
 
     coll = collective.lower()
     if coll == "allreduce":
         total_bytes = 2 * (N - 1) * S
-    elif coll in ("alltoall", "allgather", "reducescatter"):
+    elif coll == "allgather":
+        total_bytes = (N - 1) * L_bytes
+    elif coll in ("alltoall", "reducescatter"):
         # Single ring pass: each of N-1 steps transfers one chunk per rank.
         total_bytes = (N - 1) * S
     else:

@@ -96,6 +96,11 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
   before its first token, reported the wait until its last prefill chunk
   instead. TTFT, TPOT, latency and simulated clocks are unchanged. See
   [reading the output](https://llmservingsim.ai/docs/simulator/reading-output#column-reference).
+- Count link energy for every rank of a TP or EP collective instead of one, and
+  count a P/D handoff as the KV it carries, without the extra estimate that was
+  added on top. Simulated clocks are unchanged. See the
+  [power model](https://llmservingsim.ai/docs/simulator/specialized/power-model)
+  ([#112](https://github.com/casys-kaist/LLMServingSim/issues/112)).
 - Recompute the last token when a request matches its full prompt in CPU or CXL
   storage, recalling all storage chunks instead of matching the full length and
   stalling in the waiting queue
