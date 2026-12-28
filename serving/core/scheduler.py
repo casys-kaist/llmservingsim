@@ -495,13 +495,10 @@ class Scheduler:
     def _draft_tokens_for(self, req):
         """Draft tokens to verify alongside this request's real token.
 
-        Zero unless the request is **caught up**, i.e. in steady-state decode
-        with exactly one token to compute. That is not a prefill/decode branch
-        sneaking back in: it is where a draft exists at all. vLLM's drafter runs
-        after a decode step and fills ``spec_token_ids``, so a request working
-        through a prefill chunk, or recomputing after preemption, has none.
+        The last prefill chunk can also have just one token left to
+        compute, but it has no drafts to verify until sampling runs.
         """
-        if self.spec is None or self.spec.N <= 0:
+        if self.spec is None or self.spec.N <= 0 or not req.can_draft:
             return 0
         if req.num_tokens_reached - req.num_computed_tokens != 1:
             return 0
@@ -526,6 +523,7 @@ class Scheduler:
         # Leaving it set would have the request re-admitted asking to verify
         # tokens nothing proposed.
         req.num_spec_scheduled = 0
+        req.can_draft = False
         req.num_preemptions += 1
         self.num_preemptions += 1
         # vLLM prepends, so a preempted request is first in line to come back.
@@ -698,6 +696,7 @@ class Scheduler:
                 continue
             num_new = batch.scheduled_tokens[req.id]
             computed_after = batch.computed_tokens[req.id]
+            n_draft = batch.spec_scheduled.get(req.id, 0)
             stale = self._is_stale(req, batch)
             if stale and self.pd_type == "prefill":
                 # Prefill already lost its KV blocks when preempted, so do not
@@ -705,9 +704,6 @@ class Scheduler:
                 continue
             prefill_done_now = req.is_init and computed_after >= req.original_input
 
-            # allocate_slots already indexed the known prefix. Even the last
-            # prefill chunk can carry drafts, so publish new blocks only after
-            # the rejection rollback below.
             if prefill_done_now:
                 # TTFT is recorded exactly once. A resumed request has is_init
                 # cleared, so it can never overwrite its own TTFT.
@@ -735,8 +731,9 @@ class Scheduler:
                         self.logger.info("Request #%d is prefill done, sent to decode instance", req.id)
                     end_reqs.append(req)
                     continue
-            elif num_new > 1:
-                # Chunk of a prefill, or a resumed request catching up.
+            elif computed_after < req.num_tokens_reached or (num_new > 1 and not n_draft):
+                # Even a single token can be a partial prefill. Multi-query
+                # verification, on the other hand, is decode work.
                 prompt_t += num_new
 
             # A token is produced exactly when the request has caught up to the
@@ -751,7 +748,6 @@ class Scheduler:
                 # tokens; a block holding a rejected token must never be hashed,
                 # or a later request could hit on text the model never emitted.
                 accepted = 0
-                n_draft = batch.spec_scheduled.get(req.id, 0)
                 if n_draft:
                     accepted = self.spec.draw(n_draft)
                     if not stale:
@@ -766,6 +762,7 @@ class Scheduler:
                         self.spec_accepted_per_pos[i] += 1
                 if not stale:
                     req.num_spec_scheduled = 0
+                    req.can_draft = True
                 # A verification step commits 1 + accepted tokens at once, which
                 # can run past the requested length. vLLM stops at max_tokens
                 # and discards the excess, so the overshoot is not generated
@@ -991,8 +988,37 @@ class Scheduler:
                 ])
 
 
-def main():
-    pass
+def _selftest():
+    """Check the scheduled drafts and prompt count of each completed batch."""
+    from .spec_decode import AcceptanceModel
+
+    model = "Qwen/Qwen3.8-27B"
+
+    def check(prompt, budget, expected, threshold=0):
+        scheduler = Scheduler(
+            model, node_id=0, instance_id=0, max_num_seqs=1,
+            max_num_batched_tokens=budget, num_npus=1, tp_size=1, pp_size=1,
+            npu_mem=96, cpu_mem=0, start_npu=0, pd_type=None, fp=16, block_size=784,
+            placement={"default": {"weights": "LOCAL"}, "block": [], "layer": {}},
+            req_num=1, enable_prefix_caching=True, enable_prefix_sharing=False,
+            prefix_pool=None, prefix_storage=None, enable_chunked_prefill=True,
+            long_prefill_token_threshold=threshold, acceptance_model=AcceptanceModel(5, 0.0))
+        scheduler.add_request([0, model, prompt, prompt + 2, 0, 0,
+                               list(range(prompt)), [prompt, prompt + 1]])
+        for step, want in enumerate(expected):
+            batch = scheduler.schedule(step, 0)
+            prompt_t, gen_t, _ = scheduler.add_done(batch.batch_id + 1, 0, step + 1)
+            got = (batch.scheduled_tokens[0], batch.spec_scheduled[0], prompt_t, gen_t)
+            assert got == want, (prompt, step, got, want)
+        assert len(scheduler.done) == 1
+
+    # (queries, drafts, prompt tokens, generated tokens), rejecting all drafts.
+    # The last prompt token has no drafts, on either side of the block boundary.
+    check(784, 783, [(783, 0, 783, 0), (1, 0, 1, 1), (6, 5, 0, 1)])
+    check(785, 784, [(784, 0, 784, 0), (1, 0, 1, 1), (6, 5, 0, 1)])
+    check(2, 784, [(1, 0, 1, 0), (1, 0, 1, 1), (1, 0, 0, 1)], threshold=1)
+    print("scheduler self-test: all checks passed")
+
 
 if __name__ == "__main__":
-    main()
+    _selftest()

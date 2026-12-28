@@ -81,6 +81,9 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
   decode instance admits it. See
   [continuous batching](https://llmservingsim.ai/docs/simulator/scheduling/continuous-batching#pd-handoff)
   ([#47](https://github.com/casys-kaist/LLMServingSim/issues/47)).
+- Speculative decoding no longer counts draft verification toward prompt
+  throughput. A one-token prefill chunk could also trigger draft verification
+  too early, rolling back prompt tokens or stalling a P/D handoff.
 - With speculative decoding, a request could skip work when another request's
   drafts temporarily completed a cache block. Rejected drafts no longer make
   that block reusable.

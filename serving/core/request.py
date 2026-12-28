@@ -45,11 +45,9 @@ class Request:
         # For chunked prefill
         self.chunk_len = 0  # tokens scheduled for this request in the current step
 
-        # Draft tokens scheduled for verification alongside this step's real
-        # token, mirroring vLLM's ``spec_token_ids``. Zero unless speculative
-        # decoding is on and the request is caught up -- a request still
-        # working through a prefill chunk has no draft to verify, because the
-        # drafter runs after a decode step.
+        # A step that samples a token can supply drafts for the next step.
+        self.can_draft = False
+        # Draft tokens scheduled for verification in this step.
         self.num_spec_scheduled = 0
 
         # For prefix caching modeling
