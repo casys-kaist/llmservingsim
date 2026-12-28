@@ -208,7 +208,8 @@ class Scheduler:
 
         if not scheduled:
             if (self.waiting and self.waiting[0].arrival <= current
-                    and not (self.running or self.inflight or preempted)):
+                    and not (self.running or self.inflight or preempted)
+                    and self.kv.npu_pool.is_free()):
                 # Nothing is left to finish and make room, so this deadlocks the run.
                 raise RuntimeError(
                     f"[Scheduler] [node_id={self.node_id},inst={self.instance_id}] "
