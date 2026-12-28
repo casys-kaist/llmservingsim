@@ -67,6 +67,11 @@ class Request:
         self.storage_hit_pool = None
         self.storage_hit_blocks = 0
 
+        # P/D handoff: the prefill instance's KV manager, which keeps holding
+        # this request's blocks until a decode instance has room for them. None
+        # whenever no handoff is pending.
+        self.handoff_kv = None
+
         # How many times this request has been preempted.
         self.num_preemptions = 0
         # Prefix-cache stats are recorded once per request per tier.

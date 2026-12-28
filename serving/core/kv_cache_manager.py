@@ -239,6 +239,10 @@ class TieredKVCacheManager:
         num_evictable = sum(1 for b in new_computed_blocks if b.ref_cnt == 0)
         return num_new_blocks + num_evictable + state_needed
 
+    def num_blocks_for(self, num_tokens):
+        """NPU blocks one request of ``num_tokens`` occupies, with no hits."""
+        return cdiv(num_tokens, self.block_size) + self.state_blocks_per_request
+
     def can_fit_full_sequence(self, req, new_computed_blocks=None,
                               num_new_computed_tokens=0, num_lower_tier_tokens=0):
         """Would ``req``'s whole sequence fit, not just this step's chunk?

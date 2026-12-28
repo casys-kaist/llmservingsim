@@ -299,6 +299,29 @@ For prefill instances under P/D disaggregation, the main loop hands
 `end_reqs` to `router.transfer_prefill_request` so the
 decode instance picks them up.
 
+## P/D handoff
+
+A decode instance admits a prefilled request as soon as it is handed over,
+provided it has a free `--max-num-seqs` slot and enough KV blocks, and no
+other request is already waiting there. Otherwise the request joins the
+decode instance's waiting queue and is admitted in phase B, in handoff order,
+behind any preempted request.
+
+While it waits, its KV blocks stay allocated on the **prefill** instance and
+are freed when the decode instance admits it. A congested decode instance
+therefore also takes KV capacity away from new prefills, as it does in vLLM,
+where the prefill worker holds the blocks until the decode worker has read
+them.
+
+- The KV transfer is still charged layer by layer during prefill, so a
+  request that waits does not pay for a second transfer, and the transfer is
+  not delayed until admission.
+- The wait shows up in the request's first inter-token latency, and so in
+  TPOT, not in TTFT: the first token was already produced by the prefill
+  instance.
+- A request that needs more blocks than the decode instance's whole pool can
+  never be admitted, so the simulation stops with an error.
+
 ## Gotchas
 
 1. **Prefill plus prefix caching** doesn't double-count: `hit_len` is

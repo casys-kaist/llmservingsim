@@ -227,7 +227,10 @@ wave-synchronizing them.
 For prefill instances (`pd_type="prefill"`), finished requests are
 **transferred** to a decode instance via
 `router.transfer_prefill_request`. The KV cache transfer cost is
-modeled as inter-link bandwidth based on KV size.
+modeled as inter-link bandwidth based on KV size. If the decode instance
+has no room yet, the request waits in its queue and its KV stays on the
+prefill instance — see
+**[P/D handoff](./scheduling/continuous-batching#pd-handoff)**.
 
 ## Stage 10, Output
 
