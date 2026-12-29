@@ -65,6 +65,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
 
 ### Fixed
 
+- Size the MLA KV cache from the layers on each pipeline stage. Counting all
+  layers on every GPU could make the scheduler reject requests that fit.
 - Reserve the full per-request state memory for hybrid models under pipeline
   parallelism. The block count was divided by `pp_size` twice, so a tight KV
   cache admitted more requests at once than it should.

@@ -4,7 +4,7 @@ import sys
 from .request import *
 from .utils import *
 from .utils import (
-    _load_architecture, _stack_module, get_architecture, get_layer_stack,
+    _load_architecture, _pp_stage_sizes, _stack_module, get_architecture, get_layer_stack,
     num_experts as utils_num_experts, config_weight_dtype, config_kv_cache_dtype,
 )
 import pandas as pd
@@ -2602,10 +2602,7 @@ def _pp_stage_boundaries(block_starts, pp_size):
             f"pp_size ({pp_size}) exceeds the model's transformer block count "
             f"({n_blocks}); a pipeline stage cannot be empty"
         )
-    per_stage = n_blocks // pp_size
-    partitions = [per_stage] * pp_size
-    for i in range(2, n_blocks % pp_size + 2):
-        partitions[-i] += 1
+    partitions = _pp_stage_sizes(n_blocks, pp_size)
     boundaries = []
     acc = 0
     for count in partitions[:-1]:

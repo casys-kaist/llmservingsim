@@ -393,6 +393,15 @@ def get_layer_stack(model_name):
     """
     return tuple(_stack_module().resolve_stack(get_config(model_name)))
 
+
+def _pp_stage_sizes(n_blocks, pp_size):
+    per_stage = n_blocks // pp_size
+    partitions = [per_stage] * pp_size
+    for i in range(2, n_blocks % pp_size + 2):
+        partitions[-i] += 1
+    return partitions
+
+
 if __name__ == "__main__":
     model_name = "meta-llama/Llama-3.1-8B"
     config = get_config(model_name)
