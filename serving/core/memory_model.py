@@ -2,7 +2,7 @@ import os
 import math
 from .utils import (
     get_architecture, get_config, get_layer_stack, is_moe as _is_moe,
-    num_experts as _num_experts, num_mtp_layers,
+    num_experts as _num_experts, num_mtp_layers, _pp_stage_sizes,
 )
 from profiler.core.stack import LayerSpec
 from .config_builder import get_device
@@ -224,7 +224,6 @@ class MemoryModel():
 
         self._bytes_per_token = self.get_kv(1)              # per rank
         self._npu_bytes_per_block = self._bytes_per_token * block_size
-        self._cluster_bytes_per_token = self._bytes_per_token * self.num_npus
 
         # vLLM: requested = total_gpu_memory * gpu_memory_utilization, then
         # subtract the non-KV memory (weights, and the activation peak plus CUDA
@@ -469,9 +468,9 @@ class MemoryModel():
         sparse one adds the indexer's own cache beside it, and a
         gated-DeltaNet layer caches nothing per token at all.
 
-        Sharding differs with it. GQA splits K and V across ranks; MLA does
-        not (``num_kv_heads = 1``), so its bytes are the same on every rank and
-        must not be divided.
+        Each pipeline stage caches only its own layers. GQA splits K and V
+        across TP ranks, while MLA latents and sparse indexer caches are
+        replicated within a TP group.
         """
         if self._kv_bytes_per_token_per_rank is None:
             config, kv_fp = self.config, self.kv_fp
@@ -481,13 +480,22 @@ class MemoryModel():
                 for spec in stack
             ]
             parts += self._drafter_kv_parts(stack)
-            # Sharded caches divide across every NPU of the instance; a
-            # replicated one is the same bytes on each, so it must not.
-            sharded = sum(a for a, _ in parts)
+            sharded = sum(a for a, _ in parts) // self.num_npus
             replicated = sum(b for _, b in parts)
-            self._kv_bytes_per_token_per_rank = (
-                sharded // self.num_npus + replicated
-            )
+            # Keep the full-stack accounting for CPU/CXL.
+            self._cluster_bytes_per_token = (sharded + replicated) * self.num_npus
+
+            sizes = _pp_stage_sizes(len(stack), self.pp_size)
+            sizes[-1] += len(parts) - len(stack)  # The drafter runs on the last stage.
+            stage_bytes = []
+            start = 0
+            for count in sizes:
+                stage = parts[start:start + count]
+                stage_bytes.append(
+                    sum(a for a, _ in stage) // self.tp_size + sum(b for _, b in stage))
+                start += count
+            # One pool serves all stages, so the largest block sets capacity.
+            self._kv_bytes_per_token_per_rank = max(stage_bytes)
         return self._kv_bytes_per_token_per_rank * seq
 
     def _drafter_kv_parts(self, stack):

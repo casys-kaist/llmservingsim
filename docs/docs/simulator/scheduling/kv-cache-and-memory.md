@@ -131,19 +131,19 @@ fallback of 16 for bundles without that metadata):
 ```
 bytes_per_block = (
     2                                         # K and V
-    * num_layers
+    * num_layers_in_stage                     # the largest PP stage
     * num_key_value_heads
     * head_dim
     * block_size
     * kv_fp
-) / num_npus                                  # = tp_size * pp_size
+) / tp_size
 ```
 
-The divisor is `num_npus`, i.e. **`tp_size * pp_size`**, not `tp_size`
-alone (`MemoryModel.get_kv()`). Both factors belong there: KV per layer
-shards across TP ranks, and the layers themselves are split across PP
-stages, so a rank in a `tp=2 x pp=2` instance holds a quarter of the
-model's KV, not a half.
+KV per layer shards across TP ranks, and each PP stage caches only its own
+layers. Every rank gets the same number of blocks, so the stage that needs the
+most bytes per token sets `bytes_per_block` (`MemoryModel.get_kv()`). A rank in
+a `tp=2 x pp=2` instance with even stages holds a quarter of the model's KV,
+not a half.
 
 Note also that `head_dim` is read explicitly from the model config, not
 derived — see **[Model config](/docs/reference/model-config)**. On Qwen3

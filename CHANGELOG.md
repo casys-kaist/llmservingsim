@@ -65,6 +65,9 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
 
 ### Fixed
 
+- Size the per-GPU KV cache by the pipeline stage that needs the most bytes
+  per token. Counting replicated caches on every stage could reject requests
+  that fit, while averaging uneven stages could admit too many.
 - Reserve the full per-request state memory for hybrid models under pipeline
   parallelism. The block count was divided by `pp_size` twice, so a tight KV
   cache admitted more requests at once than it should.
