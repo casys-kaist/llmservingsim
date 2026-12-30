@@ -94,7 +94,7 @@ contain a space.
 | `output_loc` | enum | Where the output tensor will be written |
 | `output_size` | int | Output tensor size in bytes |
 | `comm_type` | enum | Collective type after this layer (see [communication](#communication-types)) |
-| `comm_size` | int | Collective message size in bytes. Usually `0` when `comm_type` is `NONE`, but **not always**: on a `PREFILL` trace, `qkv_proj` carries the per-layer P/D KV transfer here while keeping `comm_type` at `NONE` (see [below](#comm_size-without-a-collective)) |
+| `comm_size` | int | Collective message size in bytes. Usually `0` when `comm_type` is `NONE`, but **not always**: on a `PREFILL` trace, the QKV projection carries the per-layer P/D KV transfer here while keeping `comm_type` at `NONE` (see [below](#comm_size-without-a-collective)) |
 | `misc` | string | Misc tag (sub-batch interleaving, etc.; usually `NONE`) |
 
 ### Native DSA logical bytes
@@ -247,18 +247,23 @@ on the named dimensions.
 
 ## `comm_size` without a collective
 
-On a `PREFILL` trace, every `qkv_proj` row carries a non-zero
+On a `PREFILL` trace, a QKV projection row (`qkv_proj`,
+`sparse_qkv_proj` or `mla_qkv_a_proj`) carries a non-zero
 `comm_size` while its `comm_type` stays `NONE`. This is not an
 inconsistency: the converter's prefill path emits a point-to-point
 SEND after each layer's KV projection rather than a collective, and a
 SEND needs only a size, a source, a destination, and a tag — there is
 no collective type to name.
 
-The value is the **per-layer, per-rank K+V** byte count, honouring
-`kv_cache_dtype`. It is deliberately *not* the layer's `output_size`,
-which is the whole QKV activation: reading that shipped Q as well and
-overstated the transfer by `(q_dim + 2 * kv_dim) / (2 * kv_dim)` — 3x
-on Llama-3.1-8B.
+The value is the byte count of the KV the layer caches **per rank**,
+honouring `kv_cache_dtype`: K+V split over TP, or the MLA latent, plus any
+sparse-indexer keys; every rank holds the last two in full. It is deliberately
+*not* the layer's `output_size`, which is the whole QKV activation:
+reading that shipped Q as well and overstated the transfer by
+`(q_dim + 2 * kv_dim) / (2 * kv_dim)` — 3x on Llama-3.1-8B.
+
+With speculative decoding, the KV of all the drafter's layers is sent
+once, in its first pass.
 
 Everywhere else, `comm_size` is `0` when `comm_type` is `NONE`.
 

@@ -1688,8 +1688,9 @@ sampler_291  25933        LOCAL        2565120       LOCAL         0            
   dimension scoping `ALLREDUCE:1,0`, `ALLGATHER:0,1`, `ALLREDUCE:1,0,0` (the
   `:dim0,...` suffix maps to ASTRA-Sim's `involved_dim` BoolList for
   multi-dimensional topologies, one entry per topology dimension)
-- `comm_size` on `qkv_proj` carries the **P/D KV transfer amount** (per layer, per rank,
-  K+V only, honouring `kv_cache_dtype`), and is 0 unless `pd_type == "prefill"`.
+- `comm_size` on `qkv_proj`, `sparse_qkv_proj` and `mla_qkv_a_proj` carries the **P/D KV
+  transfer amount** (per layer, per rank, from `kv_bytes_per_token_per_layer`, honouring
+  `kv_cache_dtype`), and is 0 unless `pd_type == "prefill"`.
   `convert_prefill` reads it for the per-layer SEND/RECV to the paired decode NPU. It used
   to read the layer's `output_size`, i.e. the whole QKV activation, which shipped Q as well
   and overstated the transfer by `(q_dim + 2*kv_dim) / (2*kv_dim)` — 3x for Llama-3.1-8B.

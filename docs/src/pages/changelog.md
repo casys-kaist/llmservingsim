@@ -127,6 +127,9 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
   advanced the request's computed offset before batch construction, the transfer
   counter previously saw a non-zero offset and omitted the cached prefix
   ([#100](https://github.com/casys-kaist/LLMServingSim/issues/100)).
+- Send each layer's KV cache once in P/D runs. DeepSeek-V3.2 and GLM-5 sent
+  none, MiniMax-M3 only its three dense layers, and Qwen3.8 repeated its drafter's
+  on every pass; run `./scripts/compile.sh` after updating the submodules.
 - Stop with an error when ASTRA-Sim exits before the simulation finishes,
   showing its exit status or signal and the end of its stdout and stderr.
   The simulator used to spin at 100% CPU with no output after a backend crash,
