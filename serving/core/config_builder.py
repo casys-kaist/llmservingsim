@@ -832,6 +832,11 @@ def _create_comm_groups(network_config_path, instances, inst2npu_mapping):
             groups[f"tp_group_{npu}"] = list(range(npu, npu + tp_size))
 
     path = os.path.join(os.path.dirname(network_config_path), "comm_groups.json")
+    if "empty" in path:
+        raise ValueError(
+            f"ASTRA-Sim ignores a communicator group file whose path contains "
+            f"'empty': {path}. Use another --run-id or --inputs-root."
+        )
     with open(path, "w", encoding="utf-8") as f:
         json.dump(groups, f, indent=2)
     return path

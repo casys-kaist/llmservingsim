@@ -48,7 +48,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
   LLMServingSim publications.
 - Run prefill, decode or independent instances of different sizes together, such
   as a TP1 prefill with a TP2 decode instance. The network topology did not
-  fit such configs, so they crashed or hung. See
+  fit such configs, so they crashed, hung or, for some sizes, finished with
+  wrong times. See
   [parallelism mechanics](https://llmservingsim.ai/docs/simulator/parallelism-mechanics#instances-with-different-tp_size)
   ([#23](https://github.com/casys-kaist/LLMServingSim/issues/23)).
 
