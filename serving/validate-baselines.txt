@@ -41,8 +41,8 @@ multi_instance_8npu 1537424395
 moe 2004214946
 moe_pp 1904041855
 moe_dp_ep 2034182393
-moe_dp_tp 3262645721
-moe_dp_pp 2015406001
+moe_dp_tp 2074373412
+moe_dp_pp 2010708800
 moe_dp_tp_pp 1730954266
 dual_node_moe_dp_ep 1475884259
 dp_pp_uneven 14616619385

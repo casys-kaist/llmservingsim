@@ -2759,12 +2759,16 @@ The dummy is gated on `len(inflight) < pp_size`, not `== 0`: vLLM requires every
 of a DP group to run the same number of forwards, and with PP a rank has `pp_size`
 microbatches in flight, so the gate is `schedule()`'s own pipeline-depth rule. Gating
 on `== 0` lets the member holding a real request run `pp_size` batches ahead of a round
-the idle members can never join. **Any** NPU of the instance may open a round (an empty
+the idle members can never join. For an idle member, **any** NPU may open a round (an empty
 `dp_pending[dg][inst]` keeps it to one per member per round: nothing queued means the
 member has not joined the round being assembled) — which NPU ASTRA-Sim asks about
 is not ours to choose. Because of that the dummy is appended to
 `schedulers[i].inflight` the way `_build_batch` registers a real batch, and the start
 NPU must be able to join it (see the `involved_dim` section above).
+
+When no batch is in flight and requests are running or waiting, give the start
+NPU a scheduling attempt before opening a dummy. Other NPUs can only join a
+batch, so their failure to find one says nothing about whether work is ready.
 
 A DP batch is the one place where the simulator cannot do what vLLM does and
 schedule-then-dispatch in one step (`schedule()` then `execute_model()` in

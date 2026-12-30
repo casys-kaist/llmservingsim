@@ -1098,7 +1098,6 @@ def main():
             if not pending:
                 del dp_ready_workloads[sys]
             responded = True
-        # DP group: truly idle instance (no inflight batch) — create dummy batch so ALLTOALL syncs
         # An idle DP member has to keep pace with a busy one. vLLM requires every
         # rank of a DP group to run the same number of forwards, and with PP a
         # rank has pp_size microbatches in flight at once -- so the gate here is
@@ -1107,15 +1106,15 @@ def main():
         # pp_size batches, and the dp_pending barrier then waits for a round the
         # idle members can never join.
         #
-        # Any NPU of the instance may open the round, not just its first. Which
-        # NPU ASTRA-Sim asks about is not ours to choose, and an instance whose
-        # start NPU is busy or starved would otherwise never contribute a dummy
-        # -- the barrier then waits on a member that cannot answer. An empty
-        # ``dp_pending[dg][instance_id]`` keeps it to one dummy per member per
-        # round -- the member has nothing queued, so it has not yet joined the
-        # round being assembled -- which is what the start-NPU test used to be
-        # standing in for.
+        # Any NPU can open a dummy for an idle member or while its start
+        # NPU is busy with another batch. Otherwise, a non-start NPU finding
+        # no batch to join says nothing about queued work. Let the start NPU
+        # try to schedule it before a dummy takes this member's slot.
+        # An empty dp_pending entry means the member has not joined yet.
         elif (new_req is None and instance_id in inst_dp_group
+              and (sys == inst2npu_mapping[instance_id]
+                   or schedulers[instance_id].inflight
+                   or schedulers[instance_id].is_request_empty())
               and not dp_pending[inst_dp_group[instance_id]][instance_id]
               and len(schedulers[instance_id].inflight) < schedulers[instance_id].pp_size):
             dg = inst_dp_group[instance_id]
