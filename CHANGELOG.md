@@ -81,6 +81,10 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
 - Speculative decoding no longer counts draft verification toward prompt
   throughput. A one-token prefill chunk could also trigger draft verification
   too early, rolling back prompt tokens or stalling a P/D handoff.
+- Time PIM decode attention at each request's current length. It stayed at the
+  prompt length however many tokens had been generated, so offloaded decode
+  looked too fast on long outputs. See
+  [PIM offload](https://llmservingsim.ai/docs/simulator/specialized/pim-offload#multiple-pim-channels).
 - With speculative decoding, a request could skip work when another request's
   drafts temporarily completed a cache block. Rejected drafts no longer make
   that block reusable.
