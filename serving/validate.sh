@@ -152,6 +152,8 @@ SCENARIOS=(
     "pd|--cluster-config $C/single_node_pd_instance.json --dataset $TRACE --num-reqs 10"
     "pd_per_instance_config|--cluster-config $C/single_node_pd_per_instance_config.json --dataset $TRACE --num-reqs 10"
     "pd_sharegpt|--cluster-config $C/single_node_pd_instance.json --dataset $SG_L --num-reqs 20"
+    # Prefill and decode on different NPU counts, so TP groups differ in size.
+    "pd_mixed_tp|--cluster-config $C/single_node_pd_mixed_tp_instance.json --dataset $SG_L --num-reqs 20"
     "moe_pd|--cluster-config $C/single_node_moe_pd_instance.json --dataset $TRACE --num-reqs 10"
     # Handoffs the decode instance cannot admit yet: no free KV blocks, then no
     # free --max-num-seqs slot. Everything above admits each one on arrival.

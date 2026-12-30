@@ -330,12 +330,13 @@ This is the [DP+EP MoE](./parallelism/dp-ep-moe) example.
 ## What `config_builder.py` does with this file
 
 When you launch the simulator, `serving/core/config_builder.py` reads
-the cluster config and **generates three ASTRA-Sim input files** under
+the cluster config and **generates the ASTRA-Sim input files** under
 `astra-sim/inputs/`:
 
 | Generated file | Driven by |
 | --- | --- |
 | `network/network.yml` | `link_bw`, `link_latency`, `[tp_size, (pp_size,) dp_group_size]` topology |
+| `network/comm_groups.json` | One group per TP group, only when instances outside a DP group have different `tp_size` |
 | `system/system.json` | Memory bandwidths, scheduling policy, per-dim collective implementations |
 | `memory/memory_expansion.json` | CXL devices and any extended memory tiers |
 
@@ -344,8 +345,9 @@ the cluster config.
 
 ## Provided configs
 
-The repo ships **27** worked configs under `configs/cluster/`. Those
-without a link are runnable as-is but have no dedicated example page:
+The repo ships **36** worked configs under `configs/cluster/`, including
+these. Those without a link are runnable as-is but have no dedicated
+example page:
 
 | Config | Shape | Used by |
 | --- | --- | --- |
@@ -355,6 +357,7 @@ without a link are runnable as-is but have no dedicated example page:
 | `single_node_4_instance_2TP.json` | 1 node, 4 instances at TP=2 | — |
 | `single_node_heterogeneous.json` | P/D pair with opposite runtime settings | [Per-instance runtime overrides](#per-instance-runtime-overrides) |
 | `single_node_pd_instance.json` | prefill/decode disaggregation | [Prefill/decode split](./disaggregated/prefill-decode-split) |
+| `single_node_pd_mixed_tp_instance.json` | P/D with `tp=1` prefill and `tp=2` decode | [Prefill/decode split](./disaggregated/prefill-decode-split#whats-interesting) |
 | `single_node_pd_per_instance_config.json` | P/D with per-instance runtime limits | [Per-instance runtime overrides](#per-instance-runtime-overrides) |
 | `single_node_pp_instance.json` | 4 GPUs as `pp=4` | [Pipeline parallel](./parallelism/pipeline-parallel) |
 | `single_node_tp_pp_instance.json` | 4 GPUs as `tp=2 x pp=2` | [Pipeline parallel](./parallelism/pipeline-parallel) |

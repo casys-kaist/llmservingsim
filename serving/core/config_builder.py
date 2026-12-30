@@ -263,12 +263,16 @@ def _compute_network_dims(instances):
         num_instances = len(instances) + sum(
             1 for inst in instances if inst.get("pd_type") == "prefill"
         )
-        if total_npu == total_pp:
+        if total_npu == total_pp and total_npu % num_instances == 0:
             npus_per_group = total_npu // num_instances
             dims = [npus_per_group, num_instances]
-        else:
+        elif len({inst["tp_size"] for inst in instances}) == 1:
             npus_per_group = total_npu // total_pp
             dims = [npus_per_group, total_pp]
+        else:
+            # Mixed tp_size fits no grid. _create_comm_groups scopes the
+            # collectives instead.
+            dims = [total_npu]
 
     # Remove trailing 1s (single-element dimensions are unnecessary).
     while len(dims) > 1 and dims[-1] == 1:
@@ -710,6 +714,7 @@ def build_cluster_config(astra_sim, cluster_config_path, enable_local_offloading
     collective_links = cluster_config.get("collective_links")
     _create_network_config(network_config_path, total_instances, link_bw, link_latency,
                            collective_links)
+    comm_groups_path = _create_comm_groups(network_config_path, total_instances, inst2npu_mapping)
     with open(memory_config_path, "w", encoding="utf-8") as f:
         json.dump(memory_config, f, ensure_ascii=False, indent=2)
     _validate_memory_config(memory_config_path, placement, enable_local_offloading)
@@ -738,6 +743,7 @@ def build_cluster_config(astra_sim, cluster_config_path, enable_local_offloading
         "collective_links": collective_links,
         "inputs_root": inputs_root,
         "network_config_path": network_config_path,
+        "comm_groups_path": comm_groups_path,
         "system_config_path": system_config_path,
         "memory_config_path": memory_config_path,
     }
@@ -753,6 +759,7 @@ def _create_network_config(network_config_path, instances, link_bw, link_latency
     Topology dimensions:
       - For DP groups: [tp_size, dp_group_size] — dim 0 for TP ALLREDUCE, dim 1 for EP ALLTOALL
       - For independent instances: [tp_size, num_groups] — dim 0 for TP, dim 1 for PP/instances
+      - For independent instances with mixed tp_size: [total_npu], see _create_comm_groups
       - Single GPU instances: [1]
     """
     dims = _compute_network_dims(instances)
@@ -806,6 +813,33 @@ def _create_network_config(network_config_path, instances, link_bw, link_latency
         yaml.dump(topology_data, yaml_file, default_flow_style=False, sort_keys=False)
 
     return
+
+def _create_comm_groups(network_config_path, instances, inst2npu_mapping):
+    """Write one ASTRA-Sim communicator group per TP group for mixed tp_size.
+
+    Returns the file path, or None when the topology dimensions already scope
+    the collectives.
+    """
+    if (any(inst["dp_group"] is not None for inst in instances)
+            or len({inst["tp_size"] for inst in instances}) == 1):
+        return None
+
+    groups = {}
+    for inst in instances:
+        tp_size = inst["tp_size"]
+        first = inst2npu_mapping[inst["instance_id"]]
+        for npu in range(first, first + inst["num_npus"], tp_size):
+            groups[f"tp_group_{npu}"] = list(range(npu, npu + tp_size))
+
+    path = os.path.join(os.path.dirname(network_config_path), "comm_groups.json")
+    if "empty" in path:
+        raise ValueError(
+            f"ASTRA-Sim ignores a communicator group file whose path contains "
+            f"'empty': {path}. Use another --run-id or --inputs-root."
+        )
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(groups, f, indent=2)
+    return path
 
 # Validate memory configuration against placement settings
 def _validate_memory_config(memory_config_path, placement, enable_local_offloading):

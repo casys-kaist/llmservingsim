@@ -552,7 +552,8 @@ first: `[tp_size, dp_group_size]`, or `[tp_size, pp_size, dp_group_size]` when
 `pp_size > 1`, matching vLLM's `all_ranks.reshape(-1, dp, pp, pcp, tp)`. The
 `system.json` collective implementations are sized to match the number of topology
 dimensions. Computes `tp_dim`/`ep_dim` per instance for `involved_dim` scoping; EP is
-scoped to the DP and TP dims and never PP.
+scoped to the DP and TP dims and never PP. Independent instances with different
+`tp_size` use one flat dimension and a communicator group per TP group instead.
 
 ### `power_model.py`
 

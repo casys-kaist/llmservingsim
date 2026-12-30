@@ -2314,6 +2314,12 @@ The `system.json` collective implementations must have one entry per topology di
 (e.g., `"all-to-all-implementation": ["ring", "ring"]` for 2D, three entries for 3D).
 `config_builder.py` generates this automatically from the topology it emitted.
 
+Independent instances with different `tp_size` fit no grid, so they get one flat
+dimension (`npus_count: [total_npu]`) and no `involved_dim`. `_create_comm_groups`
+writes one communicator group per TP group instead, and ASTRA-Sim applies an NPU's
+group to every collective it runs. That is one group per NPU, so it cannot express
+DP+EP, where TP and EP collectives need different groups.
+
 ### Group-limited expert routing
 RR uses each token's ordinal in the full gathered/replicated batch, not a
 constant zero or a counter restarted at each source partition. Unrestricted

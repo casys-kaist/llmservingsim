@@ -956,6 +956,8 @@ def main():
     workload = get_workload(None, None, event=True, inputs_root=run_paths.inputs_root)
     # run subprocess
     astra_args = [binary, "--workload-configuration="+workload, "--system-configuration="+system, "--network-configuration="+network, "--memory-configuration="+memory]
+    if cluster["comm_groups_path"] is not None:
+        astra_args.append("--comm-group-configuration="+cluster["comm_groups_path"])
     if start_npu_ids != "":
         astra_args.append("--start-npu-ids="+start_npu_ids)
     if end_npu_ids != "":
