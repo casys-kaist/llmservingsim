@@ -337,7 +337,9 @@ outstanding at once. When a wave assembles:
 - All members of one round generate their traces with the same `comm_size`,
   which is what makes the collectives match across the group's `.et` files.
 
-If one DP member has no pending requests, the scheduler synthesizes a
+When a member has no batch in flight, its first NPU gets to schedule
+pending requests before another NPU can open a dummy batch for it.
+A member with no batch to contribute still joins the round with a
 **dummy batch** (one decode query: one token, or `1 + num_speculative_tokens`
 under speculation) so the wave still runs. When
 all of one member's real requests have finished but the others

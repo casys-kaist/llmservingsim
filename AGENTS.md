@@ -1688,8 +1688,9 @@ sampler_291  25933        LOCAL        2565120       LOCAL         0            
   dimension scoping `ALLREDUCE:1,0`, `ALLGATHER:0,1`, `ALLREDUCE:1,0,0` (the
   `:dim0,...` suffix maps to ASTRA-Sim's `involved_dim` BoolList for
   multi-dimensional topologies, one entry per topology dimension)
-- `comm_size` on `qkv_proj` carries the **P/D KV transfer amount** (per layer, per rank,
-  K+V only, honouring `kv_cache_dtype`), and is 0 unless `pd_type == "prefill"`.
+- `comm_size` on `qkv_proj`, `sparse_qkv_proj` and `mla_qkv_a_proj` carries the **P/D KV
+  transfer amount** (per layer, per rank, from `kv_bytes_per_token_per_layer`, honouring
+  `kv_cache_dtype`), and is 0 unless `pd_type == "prefill"`.
   `convert_prefill` reads it for the per-layer SEND/RECV to the paired decode NPU. It used
   to read the layer's `output_size`, i.e. the whole QKV activation, which shipped Q as well
   and overstated the transfer by `(q_dim + 2*kv_dim) / (2*kv_dim)` — 3x for Llama-3.1-8B.
@@ -2758,12 +2759,16 @@ The dummy is gated on `len(inflight) < pp_size`, not `== 0`: vLLM requires every
 of a DP group to run the same number of forwards, and with PP a rank has `pp_size`
 microbatches in flight, so the gate is `schedule()`'s own pipeline-depth rule. Gating
 on `== 0` lets the member holding a real request run `pp_size` batches ahead of a round
-the idle members can never join. **Any** NPU of the instance may open a round (an empty
+the idle members can never join. For an idle member, **any** NPU may open a round (an empty
 `dp_pending[dg][inst]` keeps it to one per member per round: nothing queued means the
 member has not joined the round being assembled) — which NPU ASTRA-Sim asks about
 is not ours to choose. Because of that the dummy is appended to
 `schedulers[i].inflight` the way `_build_batch` registers a real batch, and the start
 NPU must be able to join it (see the `involved_dim` section above).
+
+When no batch is in flight and requests are running or waiting, give the start
+NPU a scheduling attempt before opening a dummy. Other NPUs can only join a
+batch, so their failure to find one says nothing about whether work is ready.
 
 A DP batch is the one place where the simulator cannot do what vLLM does and
 schedule-then-dispatch in one step (`schedule()` then `execute_model()` in

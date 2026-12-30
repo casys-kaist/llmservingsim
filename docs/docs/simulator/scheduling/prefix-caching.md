@@ -109,7 +109,8 @@ When the scheduler considers a waiting request:
 3. If a storage tier exists, continue from there at *its* granularity:
    round the NPU hit down to a chunk boundary, count consecutive chunk
    hits, and take it only if at least one whole chunk is gained →
-   `num_lower_hit`. Those bytes are charged as `kv_load`.
+   `num_lower_hit`. Those bytes are charged as `kv_load`, split evenly
+   over the instance's NPUs.
 4. `num_new = num_tokens_reached - (num_npu_hit + num_lower_hit)`.
 5. `allocate_slots` either reserves the blocks or returns `None`. On
    `None` the request is simply not admitted this step — admission never

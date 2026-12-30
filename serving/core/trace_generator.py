@@ -9,7 +9,10 @@ from .utils import (
 )
 import pandas as pd
 import yaml
-from .memory_model import calculate_sizes, full_cluster_kv_bytes_per_token, kv_element_bytes
+from .memory_model import (
+    calculate_sizes, full_cluster_kv_bytes_per_token, kv_bytes_per_token_per_layer,
+    kv_element_bytes,
+)
 from .communication import dtype_bytes, vocab_shard_size
 from .gate_function import GateRouter
 from .config_builder import get_device
@@ -48,6 +51,9 @@ _DTYPE_SHORT = {
 # TP collective hooks keyed on canonical layer name. Applied after the
 # named layer when tp_size > 1. Names must match the profiler's catalog.
 _TP_ALLREDUCE_AFTER = frozenset({"o_proj", "down_proj"})
+
+# A P/D prefill instance sends a block's KV after whichever of these it runs.
+_PD_KV_SEND_AFTER = frozenset({"qkv_proj", "sparse_qkv_proj", "mla_qkv_a_proj"})
 
 
 def _short_dtype(d):
@@ -1441,8 +1447,8 @@ def _shared_tp_collective(ctx, bctx, name):
     return 'NONE', 0
 
 
-def _pd_kv_send_bytes(ctx, bctx):
-    """Per-layer, per-rank KV bytes a prefill instance ships to its decode peer.
+def _pd_kv_send_bytes(ctx, bctx, kv_specs):
+    """Per-rank KV bytes of ``kv_specs``' layers a prefill instance ships to its decode peer.
 
     ``batch.pd_kv_send_tokens`` counts this iteration's computed tokens plus, on a
     request's first step, its prefix-cache hit: the decode side needs that KV even
@@ -1452,8 +1458,9 @@ def _pd_kv_send_bytes(ctx, bctx):
     tokens = getattr(bctx.batch, 'pd_kv_send_tokens', 0) or 0
     if tokens <= 0:
         return 0
-    kv_dim = ctx.kv_head * ctx.head_dim
-    return 2 * kv_dim * tokens * ctx.kv_fp // max(ctx.tp_size, 1)
+    kv = [kv_bytes_per_token_per_layer(ctx.config, ctx.kv_fp, spec) for spec in kv_specs]
+    return sum(tokens * sharded // max(ctx.tp_size, 1) + tokens * replicated
+               for sharded, replicated in kv)
 
 
 def _tp_comm(ctx, layer_name, total_len, collective='ALLREDUCE'):
@@ -1958,7 +1965,7 @@ def _resolved_block_sequence(ctx, layer_num, part):
                                     role="target", layer_index=layer_num)
 
 
-def _emit_sequence(ctx, bctx, layer_num, layers, lines, power_acc, batch_tag):
+def _emit_sequence(ctx, bctx, layer_num, layers, lines, power_acc, batch_tag, kv_specs=()):
     """Walk a flat list of canonical layer names from the architecture
     yaml, emitting each. ``attention`` triggers PIM attention before the
     NPU kernel when attn offloading is enabled; layers in
@@ -1969,7 +1976,7 @@ def _emit_sequence(ctx, bctx, layer_num, layers, lines, power_acc, batch_tag):
     """
     if ctx.perf_db["architecture"].get("component_layouts"):
         layers = _component_layout_sequence(ctx.perf_db, ctx.tp_size, layers)
-    _emit_resolved_sequence(ctx, bctx, layer_num, layers, lines, power_acc, batch_tag)
+    _emit_resolved_sequence(ctx, bctx, layer_num, layers, lines, power_acc, batch_tag, kv_specs=kv_specs)
 
 
 def _is_contextual_profile(ctx):
@@ -1977,8 +1984,13 @@ def _is_contextual_profile(ctx):
     return getattr(ctx.component_sizes, 'schema', None) == CONTEXTUAL_PROFILE
 
 
-def _emit_resolved_sequence(ctx, bctx, layer_num, layers, lines, power_acc, batch_tag, source_role=None):
-    """Emit an already resolved sequence without applying substitutions twice."""
+def _emit_resolved_sequence(ctx, bctx, layer_num, layers, lines, power_acc, batch_tag, source_role=None,
+                            kv_specs=()):
+    """Emit an already resolved sequence without applying substitutions twice.
+
+    ``kv_specs`` are the layers whose KV a P/D prefill instance sends from this
+    sequence.
+    """
     for layer_name in layers:
         if layer_name == 'attn_res' and _is_contextual_profile(ctx):
             _emit_layer(ctx, bctx, layer_name, lines, power_acc, batch_tag, layer_num,
@@ -2007,11 +2019,11 @@ def _emit_resolved_sequence(ctx, bctx, layer_num, layers, lines, power_acc, batc
             comm_size, comm_type = _tp_comm(ctx, layer_name, bctx.total_len)
             _emit_layer(ctx, bctx, layer_name, lines, power_acc, batch_tag, layer_num,
                         comm_type=_with_dim(comm_type, ctx.tp_dim), comm_size=comm_size)
-        elif layer_name == 'qkv_proj' and ctx.pd_type == 'prefill':
+        elif layer_name in _PD_KV_SEND_AFTER and ctx.pd_type == 'prefill':
             # P/D disaggregation: this layer's KV has to reach the paired decode
             # instance. The Chakra converter's PREFILL path emits a point-to-point
-            # send after every *v_proj layer and takes the byte count from the
-            # trace's comm_size column, so put the KV size there.
+            # send after every row with a comm_size but no comm_type, so put the
+            # KV size there.
             #
             # Deliberately not the layer's output_size, which the converter used
             # to read: that is the whole QKV activation, so it shipped Q as well
@@ -2021,7 +2033,7 @@ def _emit_resolved_sequence(ctx, bctx, layer_num, layers, lines, power_acc, batc
             # builds a SEND/RECV pair, for which ASTRA-Sim reads comm_size,
             # comm_src, comm_dst and comm_tag.
             _emit_layer(ctx, bctx, layer_name, lines, power_acc, batch_tag, layer_num,
-                        comm_size=_pd_kv_send_bytes(ctx, bctx))
+                        comm_size=_pd_kv_send_bytes(ctx, bctx, kv_specs))
         else:
             _emit_layer(ctx, bctx, layer_name, lines, power_acc, batch_tag, layer_num)
 
@@ -2062,7 +2074,8 @@ def _block_copy_key(ctx, block_mode_on, *layer_nums):
 def _emit_pre_attn_layers(ctx, bctx, layer_num, lines, power_acc, batch_tag='NONE'):
     _emit_resolved_sequence(ctx, bctx, layer_num,
                            _resolved_block_sequence(ctx, layer_num, "pre_attn"),
-                           lines, power_acc, batch_tag, source_role='pre_attn')
+                           lines, power_acc, batch_tag, source_role='pre_attn',
+                           kv_specs=[_layer_spec(ctx.perf_db, layer_num)])
 
 
 def _emit_post_attn_layers(ctx, bctx, layer_num, lines, power_acc, batch_id_str, batch_tag='NONE'):
@@ -2220,8 +2233,9 @@ def _emit_drafter(ctx, bctx, rows, batch_id_str, batch_tag='NONE'):
     if not prologue and not head and spec is None:
         return
 
-    # Pass 0 runs over the target's own token layout; the loop's passes are
-    # pure decode at one query per sequence.
+    # Pass 0 runs over the target's own token layout, so it is the one that
+    # caches the prompt; the loop's passes are pure decode at one query per
+    # sequence.
     loop_bctx = _drafter_loop_bctx(bctx)
     emitted_before = len(rows)
     for pass_idx in range(n):
@@ -2230,7 +2244,8 @@ def _emit_drafter(ctx, bctx, rows, batch_id_str, batch_tag='NONE'):
         _emit_sequence(ctx, pass_bctx, 0, prologue, rows, power_acc, batch_tag)
         if spec is not None:
             _emit_drafter_block(ctx, pass_bctx, spec, rows, power_acc,
-                                batch_tag, f"{batch_id_str}.mtp{pass_idx}")
+                                batch_tag, f"{batch_id_str}.mtp{pass_idx}",
+                                kv_specs=[spec] * num_mtp_layers(ctx.config) if pass_idx == 0 else ())
         _emit_sequence(ctx, pass_bctx, 0, head, rows, power_acc, batch_tag)
         power_acc.flush(ctx, ctx.enable_attn_offloading)
 
@@ -2266,13 +2281,13 @@ def _emit_drafter(ctx, bctx, rows, batch_id_str, batch_tag='NONE'):
 
 
 def _emit_drafter_block(ctx, bctx, spec, rows, power_acc, batch_tag,
-                        batch_id_str):
+                        batch_id_str, kv_specs):
     """One drafter decoder block: the target's own block, at ``spec``."""
     for part in ("pre_attn", "post_attn"):
         _emit_sequence(ctx, bctx, 0,
                        _spec_block_layers(ctx.perf_db, spec, part,
                                           "the drafter's block"),
-                       rows, power_acc, batch_tag)
+                       rows, power_acc, batch_tag, kv_specs=kv_specs)
     for layer_name in _spec_block_layers(ctx.perf_db, spec, "mlp",
                                          "the drafter's block"):
         if layer_name == "moe":
@@ -2718,7 +2733,8 @@ def generate_trace(batch, hardware, tp_size, pp_size, local_ep, ep_total, pd_typ
     # vllm: prepend the load / evict rows
     mem = []
     if load_size != 0:
-        load = ["kv_load", '0', 'LOCAL', '0', get_device(placement, None, None, 'kv_evict_loc'), str(load_size), 'LOCAL', '0', 'NONE', '0', 'NONE']
+        # load_size covers the whole instance, each NPU reads only its share
+        load = ["kv_load", '0', 'LOCAL', '0', get_device(placement, None, None, 'kv_evict_loc'), str(load_size // (tp_size * pp_size)), 'LOCAL', '0', 'NONE', '0', 'NONE']
         mem.append(load)
         if power_model is not None:
             power_model.add_dram_energy_consumption(node_id, load_size)
@@ -2928,8 +2944,8 @@ def generate_event(alarm, inputs_root=None):
 # Greedy Min-Load Bin Packing Algorithm for PIM Attention Load Balancing
 def _attn_load_balancer(requests, tp_size, pim_channels=0, channel_split=1):
 
-    # Sort all requests by input length in descending order (longest first)
-    requests = sorted(requests, key=lambda r: r.input, reverse=True)
+    # Sort all requests by current length in descending order (longest first)
+    requests = sorted(requests, key=lambda r: r.num_computed_tokens, reverse=True)
     prefill_len = 0
     decode_lens = [[] for _ in range(pim_channels)]
     decode_loads = [0 for _ in range(pim_channels)]
@@ -2944,8 +2960,8 @@ def _attn_load_balancer(requests, tp_size, pim_channels=0, channel_split=1):
             # For decode with attn offloading, choose the PIM channel with the smallest decode load
             for channel in range(channel_split): # one channel can handle multiple heads if load is still small
                 pim_id = min(range(pim_channels), key=lambda i: decode_loads[i])
-                decode_lens[pim_id].append(req.input)
-                decode_loads[pim_id] += req.input
+                decode_lens[pim_id].append(req.num_computed_tokens)
+                decode_loads[pim_id] += req.num_computed_tokens
 
     return prefill_len, decode_lens
 

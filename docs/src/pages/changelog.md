@@ -86,6 +86,14 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
 - Speculative decoding no longer counts draft verification toward prompt
   throughput. A one-token prefill chunk could also trigger draft verification
   too early, rolling back prompt tokens or stalling a P/D handoff.
+- Time PIM decode attention at each request's current length. It stayed at the
+  prompt length however many tokens had been generated, so offloaded decode
+  looked too fast on long outputs. See
+  [PIM offload](https://llmservingsim.ai/docs/simulator/specialized/pim-offload#multiple-pim-channels).
+- Charge each NPU only its own share of the KV recalled from CPU or CXL
+  storage. Every NPU loaded the whole instance's bytes, so a multi-NPU instance
+  read `num_npus` times the KV it needed. See
+  [prefix caching](https://llmservingsim.ai/docs/simulator/scheduling/prefix-caching).
 - With speculative decoding, a request could skip work when another request's
   drafts temporarily completed a cache block. Rejected drafts no longer make
   that block reusable.
@@ -99,6 +107,9 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
   still took up NPU memory, so offloading them gave the KV cache no extra room,
   and a model that fits only when offloaded was refused at startup. See the
   [CXL memory example](https://llmservingsim.ai/docs/examples/memory-tiers/cxl-memory).
+- Let a multi-GPU data-parallel instance schedule ready requests before
+  joining a round with a dummy batch. Busy instances could take turns
+  decoding and overstate request latency.
 - Report a request's `queuing_delay` from arrival to its first scheduling
   step, as vLLM records it. A prompt prefilled in several chunks, or preempted
   before its first token, reported the wait until its last prefill chunk
@@ -129,6 +140,9 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
   advanced the request's computed offset before batch construction, the transfer
   counter previously saw a non-zero offset and omitted the cached prefix
   ([#100](https://github.com/casys-kaist/LLMServingSim/issues/100)).
+- Send each layer's KV cache once in P/D runs. DeepSeek-V3.2 and GLM-5 sent
+  none, MiniMax-M3 only its three dense layers, and Qwen3.8 repeated its drafter's
+  on every pass; run `./scripts/compile.sh` after updating the submodules.
 - Stop with an error when ASTRA-Sim exits before the simulation finishes,
   showing its exit status or signal and the end of its stdout and stderr.
   The simulator used to spin at 100% CPU with no output after a backend crash,
