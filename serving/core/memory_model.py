@@ -468,8 +468,9 @@ class MemoryModel():
         sparse one adds the indexer's own cache beside it, and a
         gated-DeltaNet layer caches nothing per token at all.
 
-        GQA splits K and V across TP ranks. MLA replicates the latent within
-        a TP group, but each pipeline stage only caches its own layers.
+        Each pipeline stage caches only its own layers. GQA splits K and V
+        across TP ranks, while MLA latents and sparse indexer caches are
+        replicated within a TP group.
         """
         if self._kv_bytes_per_token_per_rank is None:
             config, kv_fp = self.config, self.kv_fp
@@ -484,18 +485,17 @@ class MemoryModel():
             # Keep the full-stack accounting for CPU/CXL.
             self._cluster_bytes_per_token = (sharded + replicated) * self.num_npus
 
-            if self.pp_size > 1 and config.get('kv_lora_rank') is not None:
-                sizes = _pp_stage_sizes(len(stack), self.pp_size)
-                sizes[-1] += len(parts) - len(stack)  # The drafter runs on the last stage.
-
-                stage_bytes = []
-                start = 0
-                for count in sizes:
-                    stage_bytes.append(sum(b for _, b in parts[start:start + count]))
-                    start += count
-                # One pool serves all stages, so the largest block sets capacity.
-                replicated = max(stage_bytes)
-            self._kv_bytes_per_token_per_rank = sharded + replicated
+            sizes = _pp_stage_sizes(len(stack), self.pp_size)
+            sizes[-1] += len(parts) - len(stack)  # The drafter runs on the last stage.
+            stage_bytes = []
+            start = 0
+            for count in sizes:
+                stage = parts[start:start + count]
+                stage_bytes.append(
+                    sum(a for a, _ in stage) // self.tp_size + sum(b for _, b in stage))
+                start += count
+            # One pool serves all stages, so the largest block sets capacity.
+            self._kv_bytes_per_token_per_rank = max(stage_bytes)
         return self._kv_bytes_per_token_per_rank * seq
 
     def _drafter_kv_parts(self, stack):
