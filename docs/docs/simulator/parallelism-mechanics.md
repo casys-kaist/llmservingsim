@@ -465,6 +465,15 @@ The `system.json` collective implementations need one entry per
 topology dim, `config_builder` generates this automatically:
 `"all-to-all-implementation": ["ring", "ring"]` for 2D.
 
+### Instances with different `tp_size`
+
+Independent instances normally form a `[tp_size, num_groups]` grid. When
+their `tp_size` differs, for example a TP1 prefill and a TP2 decode
+instance, no grid fits. `config_builder` then puts all NPUs in one
+dimension and writes one ASTRA-Sim communicator group per TP group to
+`network/comm_groups.json`. Collectives run as a ring inside their group.
+DP group members must still have the same shape.
+
 ## Communication sizes (ASTRA-Sim semantics)
 
 The size convention depends on the collective:

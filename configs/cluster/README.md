@@ -305,6 +305,7 @@ TP because only `tp1` is profiled for those three — see
 | `single_node_single_instance_H100.json` | Single node, Llama-3.1-70B on H100 with TP=4 |
 | `single_node_multi_instance.json` | Single node, two instances |
 | `single_node_pd_instance.json` | Single node with prefill/decode disaggregation |
+| `single_node_pd_mixed_tp_instance.json` | P/D disaggregation with a TP=1 prefill and a TP=2 decode instance |
 | `single_node_pd_per_instance_config.json` | P/D disaggregation with prefill/decode-specific runtime limits |
 | `single_node_moe_single_instance.json` | Single node, Qwen3-MoE with TP=2 EP=2 |
 | `single_node_moe_dp_ep_instance.json` | Single node, two MoE instances in one DP group sharing experts over EP=2 |

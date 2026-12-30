@@ -44,7 +44,9 @@ describe an interconnect you do not have.
 
 Example: if `network.yml` will end up with `npus_count: [4, 2]`, you may set
 `link_bw: [900, 100]` and `link_latency: [0, 20000]` to assign different
-bandwidth/latency per topology dimension.
+bandwidth/latency per topology dimension. Instances with
+[different `tp_size`](../simulator/parallelism-mechanics#instances-with-different-tp_size)
+share one dimension, so they take a single value.
 
 `link_latency` is charged per network hop, not once per whole collective.
 The hardware profiler fits the [single-chunk Ring contract](../profiler/adding-hardware#calibration-contract).

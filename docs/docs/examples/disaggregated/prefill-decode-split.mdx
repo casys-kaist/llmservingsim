@@ -111,6 +111,9 @@ prefilled, plus any that are waiting for room on the decode instance.
   instance is usually the memory bottleneck. Once it is full, handed-off
   requests [wait](../../simulator/scheduling/continuous-batching#pd-handoff)
   with their KV still on the prefill instance.
+- **The two sides can differ in size.**
+  `configs/cluster/single_node_pd_mixed_tp_instance.json` runs prefill on
+  one GPU and decode on two (`tp_size: 2`).
 - **Production parallel.** This pattern is what
   [DistServe](https://arxiv.org/abs/2401.09670) and Mooncake
   popularized. Tuning the prefill:decode replica ratio is the main
