@@ -85,6 +85,10 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
   prompt length however many tokens had been generated, so offloaded decode
   looked too fast on long outputs. See
   [PIM offload](https://llmservingsim.ai/docs/simulator/specialized/pim-offload#multiple-pim-channels).
+- Charge each NPU only its own share of the KV recalled from CPU or CXL
+  storage. Every NPU loaded the whole instance's bytes, so a multi-NPU instance
+  read `num_npus` times the KV it needed. See
+  [prefix caching](https://llmservingsim.ai/docs/simulator/scheduling/prefix-caching).
 - With speculative decoding, a request could skip work when another request's
   drafts temporarily completed a cache block. Rejected drafts no longer make
   that block reusable.

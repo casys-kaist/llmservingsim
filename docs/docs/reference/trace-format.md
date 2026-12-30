@@ -282,9 +282,9 @@ kv_load    0    LOCAL    0    REMOTE:0    8388608    LOCAL    0    NONE    0    
 kv_evict   0    LOCAL    0    REMOTE:0    2097152    LOCAL    0    NONE    0    NONE
 ```
 
-They are not compute: `comp_time` is `0` and the byte count sits in
-`weight_size`, so the converter charges them as a memory transfer
-against the tier named in `weight_loc` — which is the instance's
+They are not compute: `comp_time` is `0` and the byte count, one NPU's
+share, sits in `weight_size`, so the converter charges them as a memory
+transfer against the tier named in `weight_loc` — which is the instance's
 `placement` `kv_evict_loc`, not `kv_loc`.
 
 Each row is emitted only when its byte count is non-zero, so a step can
