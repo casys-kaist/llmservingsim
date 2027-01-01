@@ -776,6 +776,12 @@ def main():
         node2inst_mapping[node_id].append(inst_id)
     node2inst_mapping = dict(node2inst_mapping)
 
+    # Shared pools need the same resolved draft length as the schedulers.
+    acceptance_models = [
+        _build_acceptance_model(inst["model_name"], instance_runtime_configs[i], inst["node_id"], i)
+        for i, inst in enumerate(instances)
+    ]
+
     prefix_pool_inst_mapping = {}
     for i in range(num_instances):
         prefix_pool_inst_mapping[i] = None
@@ -807,9 +813,15 @@ def main():
                     "Shared prefix pool requires instances to share model, "
                     f"dtype, and kv_cache_dtype; got {kv_shapes}"
                 )
-            model = instances[inst_ids[0]]['model_name']
-            cfg = instance_runtime_configs[inst_ids[0]]
-            return full_cluster_kv_bytes_per_token(model, cfg["fp"], cfg["kv_cache_dtype"])
+            # An instance with prefix caching disabled never joins this pool.
+            first = next((i for i in inst_ids if instance_runtime_configs[i]["enable_prefix_caching"]),
+                         inst_ids[0])
+            model = instances[first]['model_name']
+            cfg = instance_runtime_configs[first]
+            acceptance = acceptance_models[first]
+            return full_cluster_kv_bytes_per_token(
+                model, cfg["fp"], cfg["kv_cache_dtype"],
+                num_speculative_tokens=acceptance.N if acceptance else 0)
 
         def _pool_block_size(inst_ids):
             sizes = {instance_runtime_configs[i]["block_size"] for i in inst_ids}
@@ -872,8 +884,7 @@ def main():
             npu_memory_utilization=inst_cfg["npu_memory_utilization"],
             reserve_full_isl=inst_cfg["reserve_full_isl"],
             async_scheduling=inst_cfg["async_scheduling"],
-            acceptance_model=_build_acceptance_model(
-                instance["model_name"], inst_cfg, instance["node_id"], instance_id),
+            acceptance_model=acceptance_models[instance_id],
             placement=placement[instance_id],
         ))
 

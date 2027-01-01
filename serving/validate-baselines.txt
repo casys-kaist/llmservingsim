@@ -9,6 +9,7 @@ multi_sharegpt 11583008185
 moe_multi 1797390896
 memory_instance 1677097640
 prefix_cpu_pool 1673009643
+prefix_cpu_pool_mla_pp 3047630800
 prefix_cpu_pool_sharegpt 11583008185
 dual_node_multi 1679062212
 dual_prefix_cpu_pool 1679062212
