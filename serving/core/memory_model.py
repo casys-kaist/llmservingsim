@@ -363,7 +363,7 @@ class MemoryModel():
                     f"[MemoryModel] [node={self.node_id},inst={self.instance_id}]: "
                     f"shared prefix pool bytes_per_block {prefix_pool.bytes_per_block} "
                     f"disagrees with this instance's {expected} — instances sharing a "
-                    f"pool must share model, dtype and kv_cache_dtype"
+                    f"pool must share model, dtype, kv_cache_dtype and drafter KV layout"
                 )
             return prefix_pool
 
@@ -475,15 +475,9 @@ class MemoryModel():
         if self._kv_bytes_per_token_per_rank is None:
             config, kv_fp = self.config, self.kv_fp
             stack = get_layer_stack(self.model) or [None] * self.n_layer
-            parts = [
-                kv_bytes_per_token_per_layer(config, kv_fp, spec)
-                for spec in stack
-            ]
-            parts += self._drafter_kv_parts(stack)
-            sharded = sum(a for a, _ in parts) // self.num_npus
-            replicated = sum(b for _, b in parts)
+            parts = _kv_parts(config, kv_fp, stack, self.num_speculative_tokens)
             # Keep the full-stack accounting for CPU/CXL.
-            self._cluster_bytes_per_token = (sharded + replicated) * self.num_npus
+            self._cluster_bytes_per_token = sum(a + b for a, b in parts)
 
             sizes = _pp_stage_sizes(len(stack), self.pp_size)
             sizes[-1] += len(parts) - len(stack)  # The drafter runs on the last stage.
@@ -497,40 +491,6 @@ class MemoryModel():
             # One pool serves all stages, so the largest block sets capacity.
             self._kv_bytes_per_token_per_rank = max(stage_bytes)
         return self._kv_bytes_per_token_per_rank * seq
-
-    def _drafter_kv_parts(self, stack):
-        """KV the model's own drafter layers cache, one entry per layer.
-
-        An MTP module wraps a real decoder layer -- ``DeepseekV2DecoderLayer``,
-        ``Glm4DecoderLayer``, ``MiniMaxM3DecoderLayer``, ``Qwen3_5DecoderLayer``
-        are the four -- so it publishes a KV cache spec of its own and vLLM
-        allocates for it. Ignoring that undercounts by
-        ``num_mtp_layers / num_hidden_layers``: 1.6% on DeepSeek-V3.2's one
-        module, 11.7% on MiniMax-M3's seven.
-
-        The drafter's attention is **full attention** whatever the target's
-        layer is -- Qwen3.5's MTP builds its block with
-        ``layer_type="full_attention"`` explicitly, which is what stops a
-        hybrid's drafter from carrying a recurrent state. Everything else about
-        the block follows the target's last layer, which is the only layer
-        whose composition the MTP module is documented to mirror.
-
-        Empty unless speculative decoding is on: with no drafts to propose the
-        module is never built.
-        """
-        if not self.num_speculative_tokens:
-            return []
-        mtp_layers = num_mtp_layers(self.config)
-        if not mtp_layers or not stack:
-            return []
-        base = stack[-1]
-        drafter = (
-            LayerSpec(attn='full_attention', mlp=base.mlp, sparse=base.sparse)
-            if base is not None else None
-        )
-        return [
-            kv_bytes_per_token_per_layer(self.config, self.kv_fp, drafter)
-        ] * mtp_layers
 
     def get_total_kv(self, req):
         """Bytes of KV a request's whole computed context occupies, per rank.
@@ -944,19 +904,52 @@ def kv_element_bytes(config, fp, kv_cache_dtype='auto'):
     return fp
 
 
-def full_cluster_kv_bytes_per_token(model, fp, kv_cache_dtype='auto'):
-    """Bytes of KV cache per token aggregated over the full TP cluster.
+def _kv_parts(config, kv_fp, stack, num_speculative_tokens):
+    """One (sharded, replicated) pair per target layer, then per active MTP layer.
 
-    Mirrors MemoryModel.get_kv(1) * num_npus but computes directly, avoiding
-    the per-rank floor-division roundoff. ``fp`` is the model weight dtype
+    An MTP module wraps a real decoder layer -- ``DeepseekV2DecoderLayer``,
+    ``Glm4DecoderLayer``, ``MiniMaxM3DecoderLayer``, ``Qwen3_5DecoderLayer``
+    are the four -- so it publishes a KV cache spec of its own and vLLM
+    allocates for it. Ignoring that undercounts by
+    ``num_mtp_layers / num_hidden_layers``: 1.6% on DeepSeek-V3.2's one
+    module, 11.7% on MiniMax-M3's seven.
+
+    The drafter's attention is **full attention** whatever the target's
+    layer is -- Qwen3.5's MTP builds its block with
+    ``layer_type="full_attention"`` explicitly, which is what stops a
+    hybrid's drafter from carrying a recurrent state. Everything else about
+    the block follows the target's last layer, which is the only layer
+    whose composition the MTP module is documented to mirror.
+
+    No drafter layers contribute unless speculative decoding is on: with no
+    drafts to propose the module is never built.
+    """
+    parts = [kv_bytes_per_token_per_layer(config, kv_fp, spec) for spec in stack]
+    mtp_layers = num_mtp_layers(config) if num_speculative_tokens else 0
+    if not mtp_layers or not stack:
+        return parts
+
+    base = stack[-1]
+    drafter = (
+        LayerSpec(attn='full_attention', mlp=base.mlp, sparse=base.sparse)
+        if base is not None else None
+    )
+    return parts + [kv_bytes_per_token_per_layer(config, kv_fp, drafter)] * mtp_layers
+
+
+def full_cluster_kv_bytes_per_token(model, fp, kv_cache_dtype='auto', *, num_speculative_tokens=0):
+    """Bytes of KV cache per token aggregated over the full model.
+
+    Compute directly, avoiding the per-rank floor-division roundoff.
+    Prefix pools pass the draft length to include active drafter layers.
+    By default only the target layers count. ``fp`` is the model weight dtype
     in bits (16, 32, ...); the element size is ``kv_element_bytes``.
     """
     config = get_config(model)
     kv_fp = kv_element_bytes(config, fp // 8, kv_cache_dtype)
     stack = get_layer_stack(model) or [None] * config['num_hidden_layers']
-    return sum(
-        sum(kv_bytes_per_token_per_layer(config, kv_fp, spec)) for spec in stack
-    )
+    parts = _kv_parts(config, kv_fp, stack, num_speculative_tokens)
+    return sum(a + b for a, b in parts)
 
 
 # calculate the per-rank input, weight, output size of each layer

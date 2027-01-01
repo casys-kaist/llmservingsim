@@ -84,6 +84,7 @@ SCENARIOS=(
 
     # --- prefix caching and the memory tiers below it ---
     "prefix_cpu_pool|--cluster-config $C/single_node_multi_instance.json --enable-prefix-caching --enable-prefix-sharing --prefix-storage CPU --dataset $TRACE --num-reqs 10"
+    "prefix_cpu_pool_mla_pp|--cluster-config $C/single_node_sparse_mla_instance.json --enable-prefix-caching --enable-prefix-sharing --prefix-storage CPU --num-speculative-tokens 4 --dataset $TRACE --num-reqs 2"
     "prefix_cpu_pool_sharegpt|--cluster-config $C/single_node_multi_instance.json --enable-prefix-caching --enable-prefix-sharing --prefix-storage CPU --dataset $SG_L --num-reqs 20"
     "dual_node_multi|--cluster-config $C/dual_node_multi_instance.json --dataset $TRACE --num-reqs 10"
     "dual_prefix_cpu_pool|--cluster-config $C/dual_node_multi_instance.json --enable-prefix-caching --enable-prefix-sharing --prefix-storage CPU --dataset $TRACE --num-reqs 10"

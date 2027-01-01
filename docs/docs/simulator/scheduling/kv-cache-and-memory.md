@@ -383,6 +383,10 @@ Per-node CPU memory (and per-device CXL memory) hold:
   **[Examples → CXL memory](/docs/examples/memory-tiers/cxl-memory)**
   for the placement rule syntax.
 
+CPU and CXL prefix pools count each layer's sharded and replicated KV
+once, before TP or PP division. Both private and shared pools include
+the drafter's KV when MTP is active.
+
 Unlike NPU memory, CPU/CXL accounting is **per node**, not per
 instance. Multiple instances on the same node share the same
 `cpu_used` counter.

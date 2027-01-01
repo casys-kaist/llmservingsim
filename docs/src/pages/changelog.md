@@ -74,6 +74,10 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
 
 ### Fixed
 
+- Count each layer once in CPU and CXL prefix storage, including active MTP
+  layers. Replicated KV could fill the cache too early, and rounding or
+  missing drafter KV could prevent a shared pool from starting
+  ([#126](https://github.com/casys-kaist/LLMServingSim/issues/126)).
 - Size the per-GPU KV cache by the pipeline stage that needs the most bytes
   per token. Counting replicated caches on every stage could reject requests
   that fit, while averaging uneven stages could admit too many.
