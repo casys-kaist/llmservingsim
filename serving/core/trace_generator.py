@@ -2997,6 +2997,7 @@ def _make_sub_batch(batch):
         loads[target] += compute_tokens(req)
         req_groups[target].append(req)
 
+    spec_scheduled = batch.spec_scheduled or {}
     sub_batches = []
     for i, sub_reqs in enumerate(req_groups):
         sub_reqs.sort(key=lambda r: r.arrival)
@@ -3005,28 +3006,43 @@ def _make_sub_batch(batch):
         kv_len = 0
         num_prefill = 0
         num_decode = 0
+        pd_kv_send_tokens = 0
         q_list = []
         k_list = []
         prefill_q_list = []
         prefill_k_list = []
         decode_k_list = []
+        decode_q_lens = []
 
         for req in sub_reqs:
             chunk, kv_before = per_req[req.id]
             total_len += chunk
             q_list.append(chunk)
             k_list.append(kv_before)
-            # More than one token is a prefill chunk, exactly one is a decode --
-            # the same classification the parent batch used, and the one the
-            # attention profile axes expect.
-            if chunk > 1:
+            # Match scheduler.py's classification: a speculative-decode
+            # verification step submits 1 + N queries against one sequence's KV
+            # and is still decode, not prefill.
+            if spec_scheduled.get(req.id, 0) > 0:
+                kv_len += kv_before
+                decode_k_list.append(kv_before)
+                decode_q_lens.append(chunk)
+                num_decode += 1
+            elif chunk > 1:
                 prefill_q_list.append(chunk)
                 prefill_k_list.append(kv_before)
                 num_prefill += 1
             else:
                 kv_len += kv_before
                 decode_k_list.append(kv_before)
+                decode_q_lens.append(1)
                 num_decode += 1
+
+            # Split P/D KV send tokens per request using the same rule as
+            # scheduler.py so interleaved prefill sub-batches ship their KV.
+            if batch.pd_kv_send_tokens and req.output > req.original_input + 1:
+                pd_kv_send_tokens += chunk
+                if kv_before == req.prefix_cache_hit:
+                    pd_kv_send_tokens += req.prefix_cache_hit
 
         # evict/load are counted once for the original batch; attach to sub-batch 0 only.
         evict, load = (batch.evict, batch.load) if i == 0 else (0, 0)
@@ -3037,8 +3053,13 @@ def _make_sub_batch(batch):
             num_decode, prefill_q_list,
             prefill_k_list, decode_k_list,
             0, 0, evict, load,
+            pd_kv_send_tokens=pd_kv_send_tokens,
+            decode_q_len=max(decode_q_lens) if decode_q_lens else 1,
         )
         sub.requests.extend(sub_reqs)
+        sub.spec_scheduled = {
+            r.id: spec_scheduled[r.id] for r in sub_reqs if r.id in spec_scheduled
+        }
         sub_batches.append(sub)
 
     return sub_batches
