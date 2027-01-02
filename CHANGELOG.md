@@ -71,6 +71,11 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) co
 
 ### Fixed
 
+- Preserve speculative-decode classification and P/D KV send sizes when
+  `--enable-sub-batch-interleaving` splits a batch. Sub-batches previously
+  filed multi-token verification steps as prefill (with `decode_q_len=1`) and
+  dropped `pd_kv_send_tokens`, sending 0 KV bytes from interleaved prefill
+  sub-batches while link energy still billed the parent batch.
 - Size the per-GPU KV cache by the pipeline stage that needs the most bytes
   per token. Counting replicated caches on every stage could reject requests
   that fit, while averaging uneven stages could admit too many.
